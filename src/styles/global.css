@@ -266,8 +266,16 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 .site-footer li { font-size: 1rem; }
 .site-footer .wordmark-link { min-height: 0; padding: 0; margin-top: 4px; }
 .site-footer .meta { text-wrap: balance; }
-.site-footer li + li { margin-top: var(--s-2); }
+@media (min-width: 48rem) { .site-footer li + li { margin-top: var(--s-2); } }
 .footer-grid { display: grid; gap: var(--s-6); }
+/* On a phone every footer link is a comfortable tap, in two columns so the footer does not grow */
+@media (max-width: 47.99rem) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); }
+  .footer-grid > div, .footer-grid > nav:last-child { grid-column: 1 / -1; }
+  .footer-grid > nav:last-child ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-4); }
+  .site-footer li + li { margin-top: 0; }
+  .site-footer li a, .site-footer .meta a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+}
 @media (min-width: 48rem) { .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); } }
 .footer-legal { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: var(--step--1); color: var(--on-navy-2); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); justify-content: space-between; }
 

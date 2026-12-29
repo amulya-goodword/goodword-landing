@@ -13,7 +13,7 @@ const p = people[first];
       <i aria-hidden="true"></i>
     </figure>
   </div>
-  <p class="w tap">Pick a resume</p>
+  <p class="w tap"><span class="swipe">Swipe and pick a resume</span><span class="point">Pick a resume</span></p>
   <div class="crowd" id="crowd">
     {people.map((x, i) => (
       <button type="button" style={`--i:${i}`} aria-pressed={i === first ? 'true' : 'false'} aria-label={`See what a colleague says about ${x.n}`} data-n={x.n} data-q={x.q} data-w={x.w} set:html={draw(x)} />
@@ -41,6 +41,10 @@ const p = people[first];
         point();
       });
     });
+    // On a phone the row is swiped: begin on whoever is speaking, and keep the pointer under the words with them.
+    var row = document.getElementById('crowd');
+    row.scrollLeft = all[now].offsetLeft - row.offsetLeft - (row.clientWidth - all[now].offsetWidth) / 2;
+    row.addEventListener('scroll', point, { passive: true });
     point();
     addEventListener('resize', point);
   })();

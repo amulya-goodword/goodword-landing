@@ -11,6 +11,6 @@ interface Props {
 }
 const { to, page, section, class: className, ...rest } = Astro.props;
 // "signup" and "sample" clicks are counted in analytics, by page.
-const cta = to === 'register' ? 'signup' : to === 'sample' ? 'sample' : to;
+const cta = to === 'register' ? 'signup' : to === 'sample' || to === 'realReport' ? 'sample' : to;
 ---
 <a href={appHref(to, page, section)} class={className} data-app-link data-cta={cta} data-page={page} data-section={section} {...rest}><slot /></a>

@@ -30,6 +30,8 @@ export const APP = {
   paths: {
     register: '/register',
     sample: '/sample',
+    /* The founder's own report. Asks for a work email, so only pages for companies link to it. */
+    realReport: '/sample/amulya',
     login: '/login',
     privacy: '/legal/privacy',
     terms: '/legal/terms',

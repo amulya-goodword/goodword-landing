@@ -3,19 +3,24 @@
 // The page is written in its "with a GoodWord" state. The script in the head turns it back to "only a resume"
 // before anything is drawn, and the one below brings it forward again. Without scripts the good state simply stays.
 import { readers } from './readers';
+import AppLink from '../AppLink.astro';
 ---
 <section class="hero" aria-labelledby="co-h">
   <div class="w top">
-    <div class="top-in">
-      <h1 id="co-h">Know more. Take the right hiring decision.</h1>
+    <h1 id="co-h">Know more. Take the right hiring decision.</h1>
+    <p class="lead">A resume is what people say about themselves. A GoodWord is what their colleagues say.</p>
+    <div class="act">
       <div>
-        <p class="lead">A resume is what people say about themselves.<br />A GoodWord is what their colleagues say.</p>
+        <div class="go">
+          <a class="btn btn-dark" href="#talk">Talk to us</a>
+          <AppLink to="realReport" page="home" section="hero" class="read">Read a real report</AppLink>
+        </div>
         <p class="seek-top">Looking for a job? <a href="/for-job-seekers/">Go here</a></p>
       </div>
-    </div>
-    <div class="switch" role="group" aria-label="What they have to go on">
-      <button type="button" id="sw-resume" aria-pressed="false">Only a resume</button>
-      <button type="button" id="sw-goodword" aria-pressed="true">With a GoodWord</button>
+      <div class="switch" role="group" aria-label="What they have to go on">
+        <button type="button" id="sw-resume" aria-pressed="false">Only a resume</button>
+        <button type="button" id="sw-goodword" aria-pressed="true">With a GoodWord</button>
+      </div>
     </div>
   </div>
   <ul class="w four">
