@@ -10,14 +10,14 @@ const { page } = Astro.props;
     <div class="footer-grid">
       <div class="stack" style="--stack: var(--s-3)">
         <a class="wordmark-link" href="/" aria-label="GoodWord home"><Wordmark decorative /></a>
-        <p class="gold-text" style="font-weight:700">{page === 'home' ? SITE.companyLine : SITE.signature}</p>
+        <p class="gold-text" style="font-weight:600; line-height:1.4; text-wrap:balance">{page === 'home' ? SITE.companyLine : SITE.signature}</p>
         <p class="meta">{SITE.company}<br />{SITE.address}</p>
         <p class="meta"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
       <nav aria-label="Product">
         <h2>Product</h2>
         <ul>
-                    <li><a href="/how-it-works/">How it works</a></li>
+          <li><a href="/how-it-works/">How it works</a></li>
           <li><AppLink to="sample" page={page} section="footer">Sample report</AppLink></li>
           <li><a href="/resume-pro-max/">Resume Pro Max</a></li>
           <li><a href="/resume-vs-goodword/">Resume vs GoodWord</a></li>

@@ -13,10 +13,10 @@ const p = people[first];
       <i aria-hidden="true"></i>
     </figure>
   </div>
-  <p class="w tap">Tap a resume</p>
+  <p class="w tap">Pick a resume</p>
   <div class="crowd" id="crowd">
     {people.map((x, i) => (
-      <button type="button" aria-pressed={i === first ? 'true' : 'false'} aria-label={`See what a colleague says about ${x.n}`} data-n={x.n} data-q={x.q} data-w={x.w} set:html={draw(x)} />
+      <button type="button" style={`--i:${i}`} aria-pressed={i === first ? 'true' : 'false'} aria-label={`See what a colleague says about ${x.n}`} data-n={x.n} data-q={x.q} data-w={x.w} set:html={draw(x)} />
     ))}
   </div>
 </section>

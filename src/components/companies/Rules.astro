@@ -8,8 +8,8 @@ const rules: [string, [string, boolean][]][] = [
 ];
 ---
 <section class="ct" aria-labelledby="rules-h">
-  <div class="w duo">
-    <div><h2 id="rules-h">Your hiring,<br />your rules.</h2><p class="lead">Or no rules at all.</p></div>
+  <div class="w">
+    <div class="duo"><h2 id="rules-h">Your hiring, your rules.</h2><p class="lead">Or no rules at all.</p></div>
     <ul class="set">
       {rules.map(([h, picks]) => <li><h3>{h}</h3><div class="ch">{picks.map(([t, on]) => <span class:list={[on && 'picked']}>{t}</span>)}</div></li>)}
     </ul>

@@ -8,7 +8,7 @@ import { SITE } from '../../config';
       <h2 id="talk-h">What if every applicant came with an introduction?</h2>
       <p class="lead">Try it on one open job.</p>
     </div>
-    <form id="talk-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" data-to={SITE.email}>
+    <form id="talk-form" action={`mailto:${SITE.talkTo}`} method="post" enctype="text/plain" data-to={SITE.talkTo}>
       <label for="talk-name">Your name<input id="talk-name" name="Name" autocomplete="name" required maxlength="120" /></label>
       <label for="talk-email">Work email<input id="talk-email" name="Email" type="email" autocomplete="email" required maxlength="200" /></label>
       <label for="talk-job">Which job are you hiring for?<input id="talk-job" name="Job" autocomplete="off" required maxlength="200" /></label>

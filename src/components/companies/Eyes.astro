@@ -1,0 +1,25 @@
+---
+// Every pair of eyes on the page follows the cursor, or the last tap on a phone.
+---
+<script is:inline>
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var pupils = [].slice.call(document.querySelectorAll('.co .pu')), waiting = 0;
+    function look(e) {
+      if (waiting) return;
+      waiting = requestAnimationFrame(function () {
+        waiting = 0;
+        // Measure all of them first and move them after, so the browser lays the page out once.
+        pupils.map(function (p) {
+          var r = p.previousElementSibling.getBoundingClientRect();
+          if (!r.width || r.bottom < 0 || r.top > innerHeight) return null;
+          var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1;
+          var far = p.getAttribute('r') * 0.85 * Math.min(1, d / 90);
+          return [p, x / d * far, y / d * far];
+        }).forEach(function (m) { if (m) m[0].style.transform = 'translate(' + m[1] + 'px,' + m[2] + 'px)'; });
+      });
+    }
+    addEventListener('pointermove', look, { passive: true });
+    addEventListener('pointerdown', look, { passive: true });
+  })();
+</script>

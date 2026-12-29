@@ -10,6 +10,8 @@ export const SITE = {
   company: 'GoodWord Technologies Private Limited',
   address: 'Tower 4, NESCO, Goregaon East, Mumbai',
   email: 'hello@goodword.tech',
+  /* Where "Talk to us" on the company page writes to */
+  talkTo: 'amulya@goodword.tech',
   grievanceEmail: 'grievance@goodword.tech',
   grievanceOfficer: 'Amulya Nidhi',
   instagram: 'https://www.instagram.com/goodword.tech/',

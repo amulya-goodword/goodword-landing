@@ -7,9 +7,9 @@ const steps = [
 ];
 const list: [string, string, number, boolean][] = [
   ['Aarav Mehta', 'Report ready', 3, true],
-  ['Nisha Verma', 'One more reference to come', 2, false],
-  ['Rohan Das', 'Already had a GoodWord', 3, true],
-  ['Sana Sheikh', 'Asked today', 0, false],
+  ['Pallavi Singh', 'One more reference to come', 2, false],
+  ['Farhan Ali', 'Already had a GoodWord', 3, true],
+  ['Dweta Rao', 'Asked today', 0, false],
 ];
 ---
 <section id="how" aria-labelledby="how-h">
@@ -17,15 +17,13 @@ const list: [string, string, number, boolean][] = [
     <h2 id="how-h">Know them before you meet them.</h2>
     <div class="ph">
       <ol>{steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ol>
-      <div class="app">
-        <div class="pl">
-          <p><b>Product Manager</b>Pune, 4 people</p>
-          <ul>
-            {list.map(([name, state, done, ready]) => (
-              <li><span>{name}<small>{state}</small></span><u aria-hidden="true">{[0, 1, 2].map((k) => <i class:list={[k < done && 'y']} />)}</u><em>{ready ? 'Read' : ''}</em></li>
-            ))}
-          </ul>
-        </div>
+      <div class="pl">
+        <p><b>Product Manager</b>Pune, 4 people</p>
+        <ul>
+          {list.map(([name, state, done, ready]) => (
+            <li><span>{name}<small>{state}</small></span><u aria-hidden="true">{[0, 1, 2].map((k) => <i class:list={[k < done && 'y']} />)}</u><em>{ready ? 'Read' : ''}</em></li>
+          ))}
+        </ul>
       </div>
     </div>
   </div>

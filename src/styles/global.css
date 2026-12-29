@@ -262,10 +262,13 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 .site-footer { position: relative; margin-top: -1px; background: var(--ink); color: var(--on-navy); padding-block: var(--s-8) var(--s-6); border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .site-footer a { color: var(--on-navy-2); text-decoration: none; }
 .site-footer a:hover { color: var(--on-navy); text-decoration: underline; text-decoration-color: var(--gold); }
-.site-footer h2 { font-family: var(--font); font-size: var(--step--1); font-weight: 700; letter-spacing: 0; color: var(--gold); margin-bottom: var(--s-3); }
+.site-footer h2 { font-family: var(--font); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--gold); margin-bottom: var(--s-3); }
+.site-footer li { font-size: 1rem; }
+.site-footer .wordmark-link { min-height: 0; padding: 0; margin-top: 4px; }
+.site-footer .meta { text-wrap: balance; }
 .site-footer li + li { margin-top: var(--s-2); }
 .footer-grid { display: grid; gap: var(--s-6); }
-@media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+@media (min-width: 48rem) { .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); } }
 .footer-legal { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: var(--step--1); color: var(--on-navy-2); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); justify-content: space-between; }
 
 /* ---------- The phone menu: a details element, so it opens without JavaScript ---------- */
