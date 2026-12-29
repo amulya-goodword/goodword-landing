@@ -10,7 +10,7 @@ export const SITE = {
   company: 'GoodWord Technologies Private Limited',
   address: 'Tower 4, NESCO, Goregaon East, Mumbai',
   email: 'hello@goodword.tech',
-  /* Where "Talk to us" on the company page writes to */
+  /* "Talk to us" saves to the app and tells this address. It is shown only if saving fails. */
   talkTo: 'amulya@goodword.tech',
   grievanceEmail: 'grievance@goodword.tech',
   grievanceOfficer: 'Amulya Nidhi',
@@ -20,7 +20,8 @@ export const SITE = {
 };
 
 // Paste the codes Google Search Console and Bing Webmaster Tools give you. Empty means no tag is added.
-export const VERIFY = { google: '', bing: '' };
+// businessProfile: given by the owner on 30 December 2026. It has to stay for the domain to stay verified.
+export const VERIFY = { google: '', bing: '', businessProfile: 'oiQ2wig3qDCN3tTbC9CGr2ysENKtwuRUoavRE6X2uvg' };
 
 // Google Analytics. The site and the app share one property, so the path from site to signup reads as one journey.
 export const GA_ID = 'G-7T4GMFPM53';
@@ -32,6 +33,8 @@ export const APP = {
     sample: '/sample',
     /* The founder's own report. Asks for a work email, so only pages for companies link to it. */
     realReport: '/sample/amulya',
+    /* Takes the "Talk to us" form */
+    talk: '/api/talk',
     login: '/login',
     privacy: '/legal/privacy',
     terms: '/legal/terms',

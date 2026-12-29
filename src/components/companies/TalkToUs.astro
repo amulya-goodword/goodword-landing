@@ -1,6 +1,8 @@
 ---
-// The ask. The site has no server of its own, so the form writes the email for the visitor and opens it in their mail app.
-import { SITE } from '../../config';
+// The ask. The form is saved by the app (app/api/talk there), which also emails the founder.
+import AppLink from '../AppLink.astro';
+import { SITE, APP } from '../../config';
+const save = APP.base + APP.paths.talk;
 ---
 <section class="ask" id="talk" aria-labelledby="talk-h">
   <div class="w g">
@@ -8,26 +10,45 @@ import { SITE } from '../../config';
       <h2 id="talk-h">What if every applicant came with an introduction?</h2>
       <p class="lead">Try it on one open job.</p>
     </div>
-    <form id="talk-form" action={`mailto:${SITE.talkTo}`} method="post" enctype="text/plain" data-to={SITE.talkTo}>
+    <div class="card-in">
+    <form id="talk-form" action={save} method="post" data-to={SITE.talkTo}>
       <label for="talk-name">Your name<input id="talk-name" name="Name" autocomplete="name" required maxlength="120" /></label>
       <label for="talk-email">Work email<input id="talk-email" name="Email" type="email" autocomplete="email" required maxlength="200" /></label>
       <label for="talk-job">Which job are you hiring for?<input id="talk-job" name="Job" autocomplete="off" required maxlength="200" /></label>
+      <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
       <button class="btn btn-dark btn-lg" type="submit">Talk to us</button>
-      <p id="talk-note" role="status">This opens an email with your details filled in.</p>
+      <p id="talk-note" role="status">We keep this to write back to you. <a href={APP.base + APP.paths.privacy}>Privacy</a></p>
     </form>
+    <div class="done" id="talk-done" tabindex="-1" hidden>
+      <h3>Thank you, <span></span>.</h3>
+      <p>We will write to you soon. Until then, <AppLink to="realReport" page="home" section="talk">read a real report</AppLink>.</p>
+    </div>
+    </div>
   </div>
 </section>
 
 <script is:inline>
   (function () {
-    var f = document.getElementById('talk-form'), note = document.getElementById('talk-note');
+    var f = document.getElementById('talk-form'), note = document.getElementById('talk-note'), done = document.getElementById('talk-done');
+    var button = f.querySelector('button'), label = button.textContent;
+    function say(text) { note.className = 'bad'; note.textContent = text; }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var d = new FormData(f), to = f.dataset.to;
-      var body = ['Hello,', '', 'We would like to try GoodWord on one open job.', '', 'Name: ' + d.get('Name'), 'Work email: ' + d.get('Email'), 'Job: ' + d.get('Job')].join('\r\n');
-      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Trying GoodWord on one open job') + '&body=' + encodeURIComponent(body);
-      note.textContent = 'Your email app should open now. If it does not, write to us at ' + to + '.';
-      if (window.gtag) gtag('event', 'talk_to_us', { page: 'home', transport_type: 'beacon' });
+      if (button.disabled) return;
+      var d = new FormData(f);
+      button.disabled = true; button.textContent = 'Sending';
+      var stop = new AbortController(), late = setTimeout(function () { stop.abort(); }, 20000);
+      fetch(f.action, { method: 'POST', body: new URLSearchParams(d), headers: { Accept: 'application/json' }, signal: stop.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.ok) return say(r.error);
+          done.querySelector('span').textContent = String(d.get('Name')).trim().split(' ')[0];
+          f.hidden = true; done.hidden = false; done.focus();
+          if (window.gtag) gtag('event', 'talk_to_us', { page: 'home', transport_type: 'beacon' });
+        })
+        // Not reached or not understood: what they typed stays, with another way to us.
+        .catch(function () { say('This did not go through. Please try again, or write to us at ' + f.dataset.to + '.'); })
+        .then(function () { clearTimeout(late); button.disabled = false; button.textContent = label; });
     });
   })();
 </script>
