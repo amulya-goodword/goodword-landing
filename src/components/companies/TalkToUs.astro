@@ -14,7 +14,7 @@ const save = APP.base + APP.paths.talk;
     <form id="talk-form" action={save} method="post" data-to={SITE.talkTo}>
       <label for="talk-name">Your name<input id="talk-name" name="Name" autocomplete="name" required maxlength="120" /></label>
       <label for="talk-email">Work email<input id="talk-email" name="Email" type="email" autocomplete="email" required maxlength="200" /></label>
-      <label for="talk-job">Which job are you hiring for?<input id="talk-job" name="Job" autocomplete="off" required maxlength="200" /></label>
+      <label for="talk-message"><span>How can we help? <span class="opt">Optional</span></span><textarea id="talk-message" name="Message" rows="3" maxlength="1000"></textarea></label>
       <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
       <button class="btn btn-dark btn-lg" type="submit">Talk to us</button>
       <p id="talk-note" role="status">We keep this to write back to you. <a href={APP.base + APP.paths.privacy}>Privacy</a></p>

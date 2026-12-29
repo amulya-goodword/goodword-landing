@@ -220,6 +220,8 @@
 .co form { display: grid; gap: 18px; padding: 32px; border-radius: 16px; background: #fff; border: 1px solid var(--pale); box-shadow: var(--sh-2); }
 .co label { display: grid; gap: 6px; font-size: var(--f7); font-weight: 600; }
 .co input { width: 100%; min-height: 50px; padding: 0 14px; border: 1.5px solid #8f8a81; border-radius: 10px; background: #fff; font-size: var(--f6); font-weight: 400; }
+.co textarea { width: 100%; min-height: 96px; padding: 12px 14px; border: 1.5px solid #8f8a81; border-radius: 10px; background: #fff; font: inherit; font-size: var(--f6); font-weight: 400; letter-spacing: inherit; resize: vertical; }
+.co .opt { font-weight: 400; color: var(--mute); }
 .co form .btn { margin-top: 4px; font-size: var(--f6); }
 .co form p { font-size: var(--f7); color: var(--mute); }
 .co form p.bad { color: var(--error); font-weight: 600; }
