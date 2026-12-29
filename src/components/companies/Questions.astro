@@ -1,0 +1,26 @@
+---
+// Five short questions that open one at a time, beside the guides for hiring teams.
+import { getCollection } from 'astro:content';
+import { questions } from './questions';
+const guides = (await getCollection('guides')).filter((g) => g.data.audience === 'companies').sort((a, b) => a.data.order - b.data.order);
+---
+<section class="qs" aria-labelledby="qs-h">
+  <div class="w g">
+    <div>
+      <h2 id="qs-h">Good questions.</h2>
+      <h3>For your next shortlist</h3>
+      <ul>
+        {guides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+        <li><a href="/for-recruiters/">How recruiters read a GoodWord</a></li>
+      </ul>
+    </div>
+    <div class="faq">
+      {questions.map((f) => (
+        <details name="company-questions">
+          <summary><span>{f.q}</span><span class="faq-x" aria-hidden="true"></span></summary>
+          <p>{f.a}{f.more && <a href={f.more[0]}>{f.more[1]}</a>}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

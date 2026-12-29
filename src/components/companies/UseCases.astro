@@ -1,0 +1,11 @@
+---
+// One line for each kind of hiring, each leading to its own page.
+import { getCollection } from 'astro:content';
+const cases = (await getCollection('use-cases')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="uc" id="use-cases" aria-labelledby="uc-h">
+  <div class="w">
+    <h2 id="uc-h">Whoever you are hiring.</h2>
+    <ul>{cases.map((c) => <li><a href={`/use-cases/${c.id}/`}><b>{c.data.name}</b><span>{c.data.line}</span></a></li>)}</ul>
+  </div>
+</section>

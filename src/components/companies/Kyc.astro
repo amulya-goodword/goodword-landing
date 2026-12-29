@@ -1,0 +1,21 @@
+---
+// KYC, for hiring. The joke only works if we say at once which KYC we do not mean: no identity papers.
+const rows = [
+  ['Name and experience', 'On the resume', ''],
+  ['On a bad day', '“the calmest voice in the room”', 'Her manager'],
+  ['With new people', '“sat with me every evening of my first week”', 'Someone in her team'],
+  ['Work with her again?', 'All 3 said yes', 'Asked privately'],
+];
+---
+<section class="kyc" id="kyc" aria-labelledby="kyc-h">
+  <div class="w g">
+    <div>
+      <h2 id="kyc-h">Banks know their customer. Do you know your candidate?</h2>
+      <p class="lead"><b>This is KYC for hiring.</b> No Aadhaar, no PAN. Just what they are like to work with, from the people who know.</p>
+    </div>
+    <div class="form">
+      <p class="hd"><b>KYC</b>Know Your Candidate</p>
+      <dl>{rows.map(([q, a, who]) => <div><dt>{q}</dt><dd>{a}{who && <small>{who}</small>}</dd></div>)}</dl>
+    </div>
+  </div>
+</section>

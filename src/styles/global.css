@@ -549,3 +549,18 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+
+/* Cards that lead to a written page: guides and use cases */
+.guide-group { font-size: var(--step-3); margin-bottom: var(--s-5); }
+.guide-card { position: relative; display: grid; gap: var(--s-3); align-content: start; transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease); }
+.guide-card:hover { transform: translateY(-3px); box-shadow: var(--sh-3); }
+.guide-card :is(h2, h3) { font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.2; }
+.guide-card :is(h2, h3) a { color: inherit; text-decoration: none; }
+/* The title is the link. Its hit area is stretched over the whole card. */
+.guide-card :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.guide-card :is(h2, h3) a:focus-visible { outline: none; }
+.guide-card :is(h2, h3) a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 3px; }
+.guide-card p { color: var(--ink-2); font-size: var(--step--1); line-height: 1.55; }
+.guide-card .link { justify-self: start; font-size: var(--step--1); }
+.guide-card.guide-plain:hover { transform: none; }
+.guide-more { margin-top: var(--s-5); color: var(--ink-2); }

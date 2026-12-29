@@ -1,11 +1,12 @@
 ---
-title: "The best way to get a job in India: have someone vouch for you"
-description: Referrals, direct messages, job portals and campus hiring, ranked by how much proof each one carries. With messages you can copy.
-answer: The best way to get a job is to arrive with someone else's word behind you. A referral from inside the company is the strongest form of that. Where you cannot get one, send proof with your application, in the words of people who have worked with you. Job portals still matter. But an application that only you vouch for is the weakest one in the pile.
+title: "The best way to find a job in India: have someone vouch for you"
+description: Where to look for a job in India and the five ways in, from referrals to job portals, ranked by how much proof each one carries. With messages to copy.
+answer: The best way to find a job is through people who know your work, because the best way to get one is to arrive with someone else's word behind you. A referral from inside the company is the strongest form of that. Where you cannot get one, send proof with your application, in the words of people who have worked with you. Job portals still matter. But an application that only you vouch for is the weakest one in the pile.
 published: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-30
 author: GoodWord Team
-related: [how-to-ask-for-a-reference, references-on-a-resume, reference-when-your-manager-has-left]
+order: 1
+related: [best-way-to-apply-for-jobs, how-to-ask-for-a-reference, references-on-a-resume, reference-when-your-manager-has-left]
 ---
 
 ## Why a good word beats a good resume
@@ -67,6 +68,23 @@ Raise it by pairing every application with one message to a person at the compan
 For freshers and for high-volume roles these are often the main door. References matter little here. Tests and interviews decide.
 
 The same is true of government jobs and any role filled through an exam. No reference changes your rank. Prepare for the exam.
+
+## Where to look, by where you are now
+
+You do not need ten job sites. Pick two and check them often.
+
+| Where you are | Start here | Then |
+|---|---|---|
+| Still in college or just out | Your placement cell, internships on Internshala | Seniors from your college who joined in the last two years |
+| One to five years in | People you have worked with, LinkedIn, Naukri | The careers pages of ten companies you would like to join |
+| Senior roles | Past managers, clients and peers | Search firms in your field, LinkedIn |
+| Shop floor, delivery, field and support jobs | Apna, WorkIndia and people already working there | Walk-ins |
+| A government job | The official website of the department or commission | The National Career Service portal |
+| Coming back after a break | Former colleagues who remember your work | [This guide on going back](/guides/back-to-work-after-a-career-break/) |
+
+Make a list of ten companies before you open a job site. Look for a person you know at each one. A list of companies gets you further than a list of vacancies, because many people hear about a role before it is posted.
+
+When you find the right one, [here is how to apply so that a recruiter replies](/guides/best-way-to-apply-for-jobs/).
 
 ## Build your proof before you need it
 

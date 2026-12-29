@@ -142,6 +142,18 @@
 .co .tw li { padding-right: 12px; font-size: var(--f5); line-height: 1.3; letter-spacing: -0.018em; font-weight: 600; text-wrap: balance; }
 .co .tw svg { width: 32px; height: 32px; margin: 0 0 16px -4px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
+/* KYC, for hiring */
+.co .kyc { background: var(--gold); }
+.co .kyc .g { display: grid; grid-template-columns: var(--half); gap: var(--gap); align-items: center; }
+.co .kyc .lead { margin-top: 16px; color: var(--ink); }
+.co .form { padding: var(--pad) var(--pad) 10px; border-radius: 16px; background: #fff; }
+.co .form .hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding-bottom: 16px; font-size: var(--f7); color: var(--mute); }
+.co .form .hd b { font-size: var(--f3); letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+.co .form dl > div { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--pale); line-height: 1.35; }
+.co .form dt { color: var(--mute); }
+.co .form dd { font-weight: 600; }
+.co .form small { display: block; margin-top: 2px; font-size: var(--f7); font-weight: 400; color: var(--mute); }
+
 /* How it works */
 .co .ph { display: grid; grid-template-columns: var(--half); gap: var(--gap); align-items: stretch; margin-top: var(--below); }
 .co .ph ol { display: grid; grid-auto-rows: 1fr; }
@@ -157,6 +169,15 @@
 .co .pl u .y { background: var(--gold); }
 .co .pl em { width: 48px; text-align: right; font-style: normal; font-size: var(--f7); font-weight: 600; color: var(--gold-ink); }
 
+/* On top of what you have */
+.co .st { padding-top: 0; }
+.co .layers { margin-top: var(--below); text-align: center; font-weight: 600; }
+.co .layers .on { position: relative; z-index: 1; padding: 20px; border-radius: 16px; background: var(--gold); font-size: var(--f4); letter-spacing: -0.022em; box-shadow: var(--sh-2); }
+.co .layers ul { display: grid; grid-template-columns: var(--quarter); gap: 8px; margin: -12px 20px 0; padding: 20px 8px 8px; border-radius: 0 0 16px 16px; background: #dddbd7; }
+.co .layers li { padding: 18px 8px; border-radius: 10px; background: var(--canvas); }
+.co .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 32px; }
+.co .ways p { margin-top: 4px; color: var(--mute); }
+
 /* Your rules */
 .co .ct { background: var(--surface); border-block: 1px solid var(--pale); }
 .co .set { display: grid; grid-template-columns: var(--quarter); gap: var(--gap); margin-top: var(--below); }
@@ -165,6 +186,26 @@
 .co .ch { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--f7); }
 .co .ch span { padding: 8px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--pale); color: var(--mute); }
 .co .ch .picked { background: var(--ink); color: #fff; box-shadow: none; }
+
+/* Use cases: one row each, the whole row is the link */
+.co .uc ul { margin-top: var(--below); border-bottom: 1px solid var(--line-strong); }
+.co .uc a { display: grid; grid-template-columns: var(--half); gap: var(--gap); align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line-strong); color: inherit; text-decoration: none; }
+.co .uc a b { font-size: var(--f4); line-height: 1.25; letter-spacing: -0.022em; }
+.co .uc a span { position: relative; padding-right: 40px; color: var(--mute); }
+.co .uc a span::after { content: ''; position: absolute; right: 6px; top: 0.45em; width: 9px; height: 9px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: right 0.25s; }
+.co .uc a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.co .uc a:hover span::after { right: 0; }
+
+/* Questions, beside the guides */
+.co .qs { background: var(--surface); border-top: 1px solid var(--pale); }
+.co .qs .g { display: grid; grid-template-columns: var(--half); gap: var(--gap); align-items: start; }
+.co .qs h3 { margin: 32px 0 8px; font-size: var(--f7); letter-spacing: -0.014em; color: var(--mute); }
+.co .qs ul a { display: inline-block; padding-block: 8px; font-weight: 600; text-underline-offset: 0.2em; }
+.co .faq { border-color: var(--line-strong); }
+.co .faq details { border-color: var(--line-strong); }
+.co .faq summary { padding: 18px 0; font-size: var(--f5); font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
+.co .faq details p { padding-bottom: 22px; padding-right: 40px; color: var(--mute); }
+.co .faq details a { display: block; width: fit-content; padding-block: 8px; font-weight: 600; }
 
 /* The ask */
 .co .ask { background: var(--gold); }
@@ -192,7 +233,8 @@
 @media (max-width: 560px), (min-width: 901px) and (max-width: 1240px) { .co .say blockquote { min-height: 3.9em; } }
 @media (max-width: 900px) {
   .co { --gap: 16px; }
-  .co .duo, .co .g2, .co .pane, .co .ph, .co .ask .g { grid-template-columns: minmax(0, 1fr); }
+  .co .duo, .co .g2, .co .pane, .co .ph, .co .ask .g, .co .qs .g, .co .kyc .g, .co .ways { grid-template-columns: minmax(0, 1fr); }
+  .co .ways { gap: 20px; }
   .co .act { display: block; }
   .co .act .switch { margin-top: 24px; }
   .co .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
@@ -200,7 +242,7 @@
   .co .turn, .co .tw ul, .co .set { grid-template-columns: 1fr 1fr; }
   .co .set { row-gap: 32px; }
   .co .pane { min-height: 0; gap: 24px; }
-  .co .g2, .co .ask .g { gap: 32px; }
+  .co .g2, .co .ask .g, .co .qs .g, .co .kyc .g { gap: 32px; }
   .co .ct .duo { gap: 12px; }
   .co .ph { gap: 24px; }
   .co .tw ul { gap: 32px 16px; }
@@ -230,7 +272,11 @@
   .co .turn { display: flex; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .co .turn::-webkit-scrollbar { display: none; }
   .co .turn li { flex: 0 0 82%; scroll-snap-align: start; }
-  .co .set { grid-template-columns: 1fr; row-gap: 22px; }
+  /* Left out on phones to keep the page short */
+  .co .ct { display: none; }
+  .co .layers ul { grid-template-columns: 1fr 1fr; margin-inline: 12px; }
+  .co .layers li { padding: 14px 6px; }
+  .co .uc a { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 0; }
   .co .turn li { min-height: 230px; }
   .co .turn .said p { min-height: 0; }
   .co .tabs { display: grid; grid-template-columns: 1fr 1fr; }

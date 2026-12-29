@@ -10,11 +10,16 @@ import WhoItHelps from '../components/companies/WhoItHelps.astro';
 import Trust from '../components/companies/Trust.astro';
 import HowItRuns from '../components/companies/HowItRuns.astro';
 import Rules from '../components/companies/Rules.astro';
+import Kyc from '../components/companies/Kyc.astro';
+import Stack from '../components/companies/Stack.astro';
+import UseCases from '../components/companies/UseCases.astro';
+import Questions from '../components/companies/Questions.astro';
+import { questions } from '../components/companies/questions';
 import TalkToUs from '../components/companies/TalkToUs.astro';
 import { SITE } from '../config';
 
-const title = 'GoodWord: know more about the people you hire';
-const description = 'A resume says what people think of themselves. GoodWord adds what their colleagues say, in one short report for recruiters, hiring managers and the tools they use.';
+const title = 'GoodWord: know who to meet, before the interview';
+const description = 'GoodWord helps companies know who to meet. We ask the people an applicant has worked with and put what they say in one short report, before the interview.';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -28,11 +33,13 @@ const schema = {
       logo: `${SITE.url}/icon-512.png`,
       email: SITE.email,
       slogan: SITE.companyLine,
+      description,
       address: { '@type': 'PostalAddress', streetAddress: 'Tower 4, NESCO, Goregaon East', addressLocality: 'Mumbai', addressCountry: 'IN' },
       sameAs: [SITE.linkedin, SITE.instagram],
       founder: { '@type': 'Person', name: SITE.founder.name, jobTitle: 'Founder', sameAs: [SITE.founder.linkedin] },
     },
     { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-IN', publisher: { '@id': `${SITE.url}/#organization` } },
+    { '@type': 'FAQPage', '@id': `${SITE.url}/#questions`, mainEntity: questions.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ],
 };
 ---
@@ -45,8 +52,12 @@ const schema = {
     <Traits />
     <WhoItHelps />
     <Trust />
+    <Kyc />
     <HowItRuns />
+    <Stack />
     <Rules />
+    <UseCases />
+    <Questions />
     <TalkToUs />
     <Eyes />
     <div class="seek"><div class="w"><p>Looking for a job? Your GoodWord is free. <span class="note">Everyone named on this page is a sample, not a real person.</span></p><a href="/for-job-seekers/">GoodWord for job seekers</a></div></div>

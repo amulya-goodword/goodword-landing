@@ -11,7 +11,7 @@ const semi = fs.readFileSync('node_modules/@fontsource/inter/files/inter-latin-6
 
 const PAGES: Record<string, [string, string]> = {
   default: ['Your resume says it.', 'They back it up.'],
-  home: ['Know more.', 'Take the right hiring decision.'],
+  home: ['Know who to meet.', 'Take the right hiring decision.'],
   'for-job-seekers': ['Your good work', 'deserves a GoodWord.'],
   'how-it-works': ['Three people who know your work.', 'One report.'],
   'resume-pro-max': ['Your resume and your references,', 'in one file.'],
@@ -20,14 +20,17 @@ const PAGES: Record<string, [string, string]> = {
   'for-recruiters': ['A candidate sent you', 'a GoodWord report.'],
   about: ['Bringing humans back', 'to job applications.'],
   questions: ['GoodWord:', 'the short answers.'],
-  guides: ['Straight answers', 'for your job search.'],
+  guides: ['Straight answers,', 'whichever side you are on.'],
+  'use-cases': ['Know who to meet,', 'whoever you are hiring.'],
 };
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
+  const cases = await getCollection('use-cases');
   return [
-    ...Object.entries(PAGES).map(([name, [line, gold]]) => ({ params: { name }, props: { line, gold, kicker: name === 'home' ? 'What their colleagues say, in one report' : 'Verified references for your job applications' } })),
+    ...Object.entries(PAGES).map(([name, [line, gold]]) => ({ params: { name }, props: { line, gold, kicker: name === 'home' || name === 'use-cases' ? 'What their colleagues say, in one report' : 'Verified references for your job applications' } })),
     ...guides.map((g) => ({ params: { name: `guide-${g.id}` }, props: { line: g.data.title, gold: '', kicker: 'A GoodWord guide' } })),
+    ...cases.map((c) => ({ params: { name: `use-case-${c.id}` }, props: { line: c.data.title, gold: '', kicker: 'Know who to meet' } })),
   ];
 }
 

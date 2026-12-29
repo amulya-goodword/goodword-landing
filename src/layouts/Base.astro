@@ -12,10 +12,12 @@ interface Props {
   page: string;
   /** Internal review pages are kept out of search. */
   noindex?: boolean;
+  /** Pages written for companies get the company header and footer line. */
+  company?: boolean;
   /** Share image under /og/, without the extension. */
   og?: string;
 }
-const { title, description, page, noindex = false, og = 'default' } = Astro.props;
+const { title, description, page, noindex = false, company = page === 'home', og = 'default' } = Astro.props;
 const ogImage = new URL(`/og/${og}.png`, SITE.url).toString();
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 ---
@@ -55,11 +57,11 @@ const canonical = new URL(Astro.url.pathname, SITE.url).toString();
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {page === 'home' ? <CompanyHeader /> : <Header page={page} />}
+    {company ? <CompanyHeader page={page} /> : <Header page={page} />}
     <main id="main">
       <slot />
     </main>
-    <Footer page={page} />
+    <Footer page={page} company={company} />
     <script is:inline define:vars={{ GA_ID }}>
       // 1. Campaign tracking. A visitor who arrived with utm or ref parameters keeps them on every link to the app,
       //    on this page and on the pages they visit next. Without this script the links still carry the site's own tags.

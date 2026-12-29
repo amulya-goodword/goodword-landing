@@ -2,15 +2,15 @@
 import AppLink from './AppLink.astro';
 import Wordmark from './Wordmark.astro';
 import { SITE } from '../config';
-interface Props { page: string }
-const { page } = Astro.props;
+interface Props { page: string; company?: boolean }
+const { page, company = false } = Astro.props;
 ---
 <footer class="site-footer on-navy">
   <div class="wrap">
     <div class="footer-grid">
       <div class="stack" style="--stack: var(--s-3)">
         <a class="wordmark-link" href="/" aria-label="GoodWord home"><Wordmark decorative /></a>
-        <p class="gold-text" style="font-weight:600; line-height:1.4; text-wrap:balance">{page === 'home' ? SITE.companyLine : SITE.signature}</p>
+        <p class="gold-text" style="font-weight:600; line-height:1.4; text-wrap:balance">{company ? SITE.companyLine : SITE.signature}</p>
         <p class="meta">{SITE.company}<br />{SITE.address}</p>
         <p class="meta"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
@@ -28,6 +28,7 @@ const { page } = Astro.props;
         <h2>For you</h2>
         <ul>
           <li><a href="/">For companies</a></li>
+          <li><a href="/use-cases/">Use cases</a></li>
           <li><a href="/for-job-seekers/">For job seekers</a></li>
           <li><a href="/for-referees/">For referees</a></li>
           <li><a href="/for-recruiters/">For recruiters</a></li>

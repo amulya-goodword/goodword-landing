@@ -1,0 +1,19 @@
+---
+// GoodWord sits on top of what a company already has. The gold layer rests on the grey ones.
+const have = ['Your ATS', 'Your HR system', 'Your Excel sheet', 'Your email'];
+const ways = [
+  ['Connect your ATS', 'Requests go out and reports come back where you already work.'],
+  ['Upload your sheet', 'The Excel file you have today is enough to start.'],
+  ['Share one link', 'Put it in the reply every applicant gets.'],
+];
+---
+<section class="st" id="systems" aria-labelledby="st-h">
+  <div class="w">
+    <div class="duo"><h2 id="st-h">Replace nothing.</h2><p class="lead">We sit on top of the systems you already have and get things rolling.</p></div>
+    <div class="layers" aria-hidden="true">
+      <p class="on">GoodWord</p>
+      <ul>{have.map((h) => <li>{h}</li>)}</ul>
+    </div>
+    <ul class="ways">{ways.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const cases = (await getCollection('use-cases')).sort((a, b) => a.data.order - b.data.order);
+const title = 'Use cases: know who to meet, for every kind of hiring';
+const description = 'How to choose who to meet in professional, trait based, leadership, campus and high volume hiring. What to find out, who to ask and when.';
+---
+<Base title={title} description={description} page="use_cases" og="use-cases" company>
+  <PageHead trail={[{ href: '/use-cases/', label: 'Use cases' }]} eyebrow="Use cases" title="Know who to meet, whoever you are hiring." lede="What you need to know about a fresher is not what you need to know about a head of sales. Pick the hiring you are doing." />
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="facts-grid three">
+        {cases.map((c) => (
+          <article class="card card-raised guide-card">
+            <h2><a href={`/use-cases/${c.id}/`}>{c.data.name}</a></h2>
+            <p>{c.data.description}</p>
+            <span class="link" aria-hidden="true">Read more</span>
+          </article>
+        ))}
+        <article class="card guide-card guide-plain">
+          <h2>Something else?</h2>
+          <p>Tell us which job you are hiring for. We will show you what it could look like.</p>
+          <a class="link" href="/#talk">Talk to us</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <CtaBand page="use_cases" company />
+</Base>

@@ -1,0 +1,85 @@
+---
+// One written page: a guide or a use case. The same title, byline, short answer, body and "read next" for both.
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CtaBand from './CtaBand.astro';
+import { SITE } from '../config';
+interface Props {
+  entry: any;
+  /** The section it lives in, for example { href: '/guides/', label: 'Guides' } */
+  section: { href: string; label: string };
+  /** The name of its share image */
+  og: string;
+  company?: boolean;
+  related?: { href: string; title: string }[];
+  crumb?: string;
+}
+const { entry, section, og, company = false, related = [], crumb } = Astro.props;
+const d = entry.data;
+const path = `${section.href}${entry.id}/`;
+const url = new URL(path, SITE.url).toString();
+const kind = section.href.replaceAll('/', '').replaceAll('-', '_');
+const fmt = (date: Date) => date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const minutes = Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 220));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.published.toISOString(),
+  dateModified: d.updated.toISOString(),
+  inLanguage: 'en-IN',
+  mainEntityOfPage: url,
+  image: new URL(`/og/${og}.png`, SITE.url).toString(),
+  author: { '@type': 'Organization', name: d.author, url: `${SITE.url}/about/` },
+  publisher: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+<Base title={d.title} description={d.description} page={`${kind.replace(/s$/, '')}_${entry.id.replace(/-/g, '_')}`} og={og} company={company}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <article class="guide">
+    <header class="page-head">
+      <div class="wrap-narrow">
+        <Breadcrumbs trail={[section, { href: path, label: crumb ?? d.title }]} />
+        <h1 style="max-width: none; font-size: var(--step-4)">{d.title}</h1>
+        <p class="byline">
+          <span>By {d.author}</span>
+          <span>Published <time datetime={d.published.toISOString().slice(0, 10)}>{fmt(d.published)}</time></span>
+          {d.updated.getTime() !== d.published.getTime() && <span>Updated <time datetime={d.updated.toISOString().slice(0, 10)}>{fmt(d.updated)}</time></span>}
+          <span>{minutes} minute read</span>
+        </p>
+      </div>
+    </header>
+    <div class="wrap-narrow guide-body">
+      <p class="answer"><strong>The short answer.</strong> {d.answer}</p>
+      <div class="prose"><slot /></div>
+      {company && (
+        <aside class="guide-keeps">
+          <h2>You do not have to replace anything</h2>
+          <p>GoodWord sits on top of the systems you already have. Start from your ATS, an Excel sheet or one link in the reply every applicant gets. <a class="link" href="/#systems">See how it fits</a></p>
+        </aside>
+      )}
+      {related.length > 0 && (
+        <aside class="guide-related" aria-labelledby="related-h">
+          <h2 id="related-h">Read next</h2>
+          <ul>
+            {related.map((r) => <li><a class="link" href={r.href}>{r.title}</a></li>)}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </article>
+  <CtaBand page={kind} company={company} title={company ? undefined : 'Your good work deserves a GoodWord.'} />
+</Base>
+
+<style is:global>
+  .guide .page-head { padding-bottom: var(--s-5); }
+  .guide-body { padding-bottom: var(--section); }
+  .guide-body .prose { margin-top: var(--s-6); }
+  .guide-keeps { margin-top: var(--s-7); padding: var(--s-5); max-width: 42rem; display: grid; gap: var(--s-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .guide-keeps h2 { font-size: var(--step-1); letter-spacing: -0.015em; }
+  .guide-keeps p { color: var(--ink-2); line-height: 1.6; }
+  .guide-related { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-3); max-width: 42rem; }
+  .guide-related h2 { font-size: var(--step-2); }
+  .guide-related ul { display: grid; gap: var(--s-2); }
+</style>

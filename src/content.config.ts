@@ -14,9 +14,33 @@ const guides = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date(),
     author: z.string(),
+    /** Who the guide is written for. It decides the header, the closing ask and the group it is listed in. */
+    audience: z.enum(['companies', 'job-seekers']).default('job-seekers'),
+    /** Place in its group on the Guides page and on the company home page, lowest first. */
+    order: z.number().default(99),
     /** File names of other guides to link at the end. */
     related: z.array(z.string()).default([]),
   }),
 });
 
-export const collections = { guides };
+// A use case is one kind of hiring, written for companies. One Markdown file each in src/content/use-cases.
+const useCases = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/use-cases' }),
+  schema: z.object({
+    /** The short name, for example "Campus hiring" */
+    name: z.string(),
+    /** The one line beside the name on the home page */
+    line: z.string().max(70),
+    title: z.string(),
+    description: z.string().max(170),
+    answer: z.string(),
+    published: z.coerce.date(),
+    updated: z.coerce.date(),
+    author: z.string(),
+    order: z.number(),
+    /** File names of other use cases or guides to link at the end. */
+    related: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { guides, 'use-cases': useCases };

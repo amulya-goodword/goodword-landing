@@ -1,6 +1,6 @@
 # GoodWord
 
-> GoodWord gives companies more to go on when they hire: one short report in which a candidate's own colleagues say what they are like to work with. Job seekers in India can also collect verified references themselves and share the report, as a link and as a PDF, with every job application.
+> GoodWord helps companies know who to meet. We ask the people an applicant has worked with and put what they say in one short report, before the interview. Job seekers in India can also collect these references themselves, for free, and send the report as a link or a PDF with every application.
 
 ## Facts
 
@@ -26,3 +26,25 @@
 - [Questions](https://goodword.tech/questions/)
 - [Guides](https://goodword.tech/guides/)
 - [About](https://goodword.tech/about/)
+
+## Use cases for companies
+
+GoodWord sits on top of the systems a company already has. Nothing has to be replaced: connect an ATS, upload an Excel sheet or share one link.
+
+- [Professional hiring](https://goodword.tech/use-cases/professional-hiring/)
+- [Trait based hiring](https://goodword.tech/use-cases/trait-based-hiring/)
+- [Leadership hiring](https://goodword.tech/use-cases/leadership-hiring/)
+- [Campus hiring](https://goodword.tech/use-cases/campus-hiring/)
+- [High volume hiring](https://goodword.tech/use-cases/high-volume-hiring/)
+
+## Guides for hiring teams
+
+- [How to shortlist candidates when every resume looks the same](https://goodword.tech/guides/how-to-shortlist-candidates/)
+- [Innovation in recruitment: what is really changing in hiring in India](https://goodword.tech/guides/innovation-in-recruitment/)
+
+## Guides for job seekers
+
+- [The best way to find a job in India](https://goodword.tech/guides/best-way-to-get-a-job/)
+- [The best way to apply for jobs so a recruiter replies](https://goodword.tech/guides/best-way-to-apply-for-jobs/)
+- [How to follow up on a job application](https://goodword.tech/guides/how-to-follow-up-on-a-job-application/)
+- [How to ask someone for a reference](https://goodword.tech/guides/how-to-ask-for-a-reference/)

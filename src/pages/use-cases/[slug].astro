@@ -1,0 +1,14 @@
+---
+import Article from '../../components/Article.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('use-cases');
+  return cases.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const all = [...(await getCollection('use-cases')).map((c) => ({ id: c.id, href: `/use-cases/${c.id}/`, title: c.data.title })), ...(await getCollection('guides')).map((g) => ({ id: g.id, href: `/guides/${g.id}/`, title: g.data.title }))];
+const related = item.data.related.flatMap((id: string) => all.filter((a) => a.id === id));
+---
+<Article entry={item} section={{ href: '/use-cases/', label: 'Use cases' }} og={`use-case-${item.id}`} crumb={item.data.name} company related={related}><Content /></Article>
