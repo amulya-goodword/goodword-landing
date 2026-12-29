@@ -1,6 +1,6 @@
 ---
-title: Company not giving your relieving letter? What to do
-description: Steps to take when an employer in India delays or refuses a relieving letter, what a new employer may accept in its place and messages you can send.
+title: Company not giving a relieving letter? Copy these emails
+description: What to send HR today, what your new employer may accept instead and what to do if they still refuse. Four steps for India, with every email written for you.
 answer: First make sure nothing is pending from your side, such as notice, handover, company property and dues. Then ask HR in writing and follow up with a date. Tell your new employer early and offer other proof of employment, like your accepted resignation, payslips, Form 16 and EPFO service history. If the employer still refuses without a reason, a lawyer's notice or a complaint to the labour department is the next step.
 published: 2026-10-06
 updated: 2026-10-06

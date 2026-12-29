@@ -171,12 +171,17 @@
 
 /* On top of what you have */
 .co .st { padding-top: 0; }
-.co .layers { margin-top: var(--below); text-align: center; font-weight: 600; }
-.co .layers .on { position: relative; z-index: 1; padding: 20px; border-radius: 16px; background: var(--gold); font-size: var(--f4); letter-spacing: -0.022em; box-shadow: var(--sh-2); }
-.co .layers ul { display: grid; grid-template-columns: var(--quarter); gap: 8px; margin: -12px 20px 0; padding: 20px 8px 8px; border-radius: 0 0 16px 16px; background: #dddbd7; }
-.co .layers li { padding: 18px 8px; border-radius: 10px; background: var(--canvas); }
-.co .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 32px; }
-.co .ways p { margin-top: 4px; color: var(--mute); }
+.co .st .g { display: grid; grid-template-columns: var(--half); gap: 28px var(--gap); }
+.co .st .say-so { grid-column: 2; align-self: end; }
+.co .st .art { grid-area: 1 / 1 / span 2; align-self: center; }
+.co .st svg { display: block; width: min(100%, 540px); margin-inline: auto; }
+.co .st text { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
+.co .st .lead { margin-top: 16px; }
+.co .st ul { grid-column: 2; }
+.co .st li { padding: 16px 0; border-top: 1px solid var(--pale); }
+.co .st li p { margin-top: 2px; color: var(--mute); }
+.co .leg { transform-box: fill-box; transform-origin: 30% 0; animation: co-swing 2.6s ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
+@keyframes co-swing { from { transform: rotate(7deg); } to { transform: rotate(-7deg); } }
 
 /* Your rules */
 .co .ct { background: var(--surface); border-block: 1px solid var(--pale); }
@@ -233,8 +238,8 @@
 @media (max-width: 560px), (min-width: 901px) and (max-width: 1240px) { .co .say blockquote { min-height: 3.9em; } }
 @media (max-width: 900px) {
   .co { --gap: 16px; }
-  .co .duo, .co .g2, .co .pane, .co .ph, .co .ask .g, .co .qs .g, .co .kyc .g, .co .ways { grid-template-columns: minmax(0, 1fr); }
-  .co .ways { gap: 20px; }
+  .co .duo, .co .g2, .co .pane, .co .ph, .co .ask .g, .co .qs .g, .co .kyc .g, .co .st .g { grid-template-columns: minmax(0, 1fr); }
+  .co .st :is(.say-so, .art, ul) { grid-area: auto; }
   .co .act { display: block; }
   .co .act .switch { margin-top: 24px; }
   .co .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
@@ -274,8 +279,6 @@
   .co .turn li { flex: 0 0 82%; scroll-snap-align: start; }
   /* Left out on phones to keep the page short */
   .co .ct { display: none; }
-  .co .layers ul { grid-template-columns: 1fr 1fr; margin-inline: 12px; }
-  .co .layers li { padding: 14px 6px; }
   .co .uc a { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 0; }
   .co .turn li { min-height: 230px; }
   .co .turn .said p { min-height: 0; }

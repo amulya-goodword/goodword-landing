@@ -1,6 +1,27 @@
 ---
-// GoodWord sits on top of what a company already has. The gold layer rests on the grey ones.
-const have = ['Your ATS', 'Your HR system', 'Your Excel sheet', 'Your email'];
+// "We sit on top of what you already have", drawn as exactly that: a GoodWord sitting on a pile, legs over the edge.
+import { INK, GOLD, WHITE, eyes, smile } from './eyes';
+
+const GREY = '#d9d6d0';
+// The pile, top to bottom: name, left edge, width, colour, colour of its words
+const pile: [string, number, number, string, string][] = [
+  ['Your ATS', 92, 396, WHITE, INK],
+  ['Your Excel sheet', 62, 430, GREY, INK],
+  ['Your HR system', 84, 420, INK, WHITE],
+  ['Your email', 48, 470, WHITE, INK],
+];
+const TOP = 226, H = 66;
+const blocks = pile.map(([name, x, w, fill, ink], i) => {
+  const y = TOP + i * (H + 6);
+  return `<rect x="${x}" y="${y}" width="${w}" height="${H}" rx="14" fill="${fill}"/><text x="${x + w - 28}" y="${y + H / 2 + 8}" text-anchor="end" fill="${ink}">${name}</text>`;
+}).join('');
+const leg = (x: number, n: number) => `<g class="leg" style="--n:${n}"><path d="M${x} ${TOP - 4}v64" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M${x - 6} ${TOP + 64}h24" stroke="${INK}" stroke-width="19" stroke-linecap="round"/></g>`;
+const art = `<svg viewBox="0 0 560 520" aria-hidden="true">${blocks}
+<path d="M142 150c-26 14-34 40-30 72M286 150c26 14 34 40 30 72" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>
+<path d="M156 26h88l44 44v140a18 18 0 0 1-18 18H156a18 18 0 0 1-18-18V44a18 18 0 0 1 18-18Z" fill="${GOLD}"/><path d="M244 26l44 44h-30a14 14 0 0 1-14-14Z" fill="#8a6410"/>
+<path d="M166 178h94M166 198h62" stroke="${INK}" stroke-width="7" stroke-linecap="round" opacity=".28"/>
+${eyes(213, 104, { r: 29, sleepy: false })}${smile(213, 142, 17)}
+${leg(180, 0)}${leg(240, 1)}</svg>`;
 const ways = [
   ['Connect your ATS', 'Requests go out and reports come back where you already work.'],
   ['Upload your sheet', 'The Excel file you have today is enough to start.'],
@@ -8,12 +29,12 @@ const ways = [
 ];
 ---
 <section class="st" id="systems" aria-labelledby="st-h">
-  <div class="w">
-    <div class="duo"><h2 id="st-h">Replace nothing.</h2><p class="lead">We sit on top of the systems you already have and get things rolling.</p></div>
-    <div class="layers" aria-hidden="true">
-      <p class="on">GoodWord</p>
-      <ul>{have.map((h) => <li>{h}</li>)}</ul>
+  <div class="w g">
+    <div class="say-so">
+      <h2 id="st-h">Replace nothing.</h2>
+      <p class="lead">We sit on top of the systems you already have and get things rolling.</p>
     </div>
-    <ul class="ways">{ways.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
+    <div class="art" set:html={art} />
+    <ul>{ways.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
   </div>
 </section>
