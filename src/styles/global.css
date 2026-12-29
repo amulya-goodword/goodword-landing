@@ -252,11 +252,11 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 4rem; }
 .site-nav { display: none; gap: var(--s-5); }
 .site-nav a, .header-actions .signin { white-space: nowrap; }
-.site-nav a { font-size: var(--step--1); font-weight: 500; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0; }
+.site-nav a { font-size: 1rem; font-weight: 500; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .header-actions { display: flex; align-items: center; gap: var(--s-2); }
-.header-actions .signin { display: none; font-size: var(--step--1); font-weight: 500; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0.75rem; }
-@media (min-width: 70rem) { .site-nav { display: flex; } .header-actions .signin { display: inline-block; } }
+.header-actions .signin { display: none; font-size: 1rem; font-weight: 500; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0.75rem; }
+@media (min-width: 70rem) { .site-header .btn-sm { font-size: 1rem; } .site-nav { display: flex; } .header-actions .signin { display: inline-block; } }
 
 /* The footer overlaps the navy band above it by a pixel, so the page background can never show through as a bright seam. */
 .site-footer { position: relative; margin-top: -1px; background: var(--ink); color: var(--on-navy); padding-block: var(--s-8) var(--s-6); border-top: 1px solid rgba(255, 255, 255, 0.1); }

@@ -30,22 +30,32 @@ const p = people[first];
       var a = say.getBoundingClientRect(), b = all[now].getBoundingClientRect();
       say.style.setProperty('--t', Math.max(34, Math.min(a.width - 34, b.left + b.width / 2 - a.left)) + 'px');
     }
+    function pick(i) {
+      var b = all[i];
+      now = i;
+      all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      quote.textContent = '\u201C' + b.dataset.q + '\u201D';
+      name.textContent = 'About ' + b.dataset.n;
+      from.textContent = ', from ' + b.dataset.w;
+      point();
+    }
     all.forEach(function (b, i) {
       if (b.getAttribute('aria-pressed') === 'true') now = i;
-      b.addEventListener('click', function () {
-        now = i;
-        all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        quote.textContent = '\u201C' + b.dataset.q + '\u201D';
-        name.textContent = 'About ' + b.dataset.n;
-        from.textContent = ', from ' + b.dataset.w;
-        point();
-      });
+      b.addEventListener('click', function () { pick(i); });
     });
-    // On a phone the row is swiped: begin on whoever is speaking, and keep the pointer under the words with them.
     var row = document.getElementById('crowd');
-    row.scrollLeft = all[now].offsetLeft - row.offsetLeft - (row.clientWidth - all[now].offsetWidth) / 2;
+    function start() {
+      // A page opened in a background tab has no width yet: wait until it does.
+      if (!innerWidth) return addEventListener('resize', start, { once: true });
+      // On a phone Nikita, the first in the list, stands in the middle of the row and speaks first.
+      if (matchMedia('(max-width: 900px)').matches) pick(0);
+      // There the row is swiped: begin on whoever is speaking.
+      row.scrollLeft = all[now].offsetLeft - row.offsetLeft - (row.clientWidth - all[now].offsetWidth) / 2;
+      point();
+    }
+    start();
+    // The pointer stays under the words with them.
     row.addEventListener('scroll', point, { passive: true });
-    point();
     addEventListener('resize', point);
   })();
 </script>

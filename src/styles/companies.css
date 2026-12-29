@@ -4,9 +4,9 @@
    One type scale: seven sizes and two weights (400 and 600). Nothing on the page is set outside these. */
 .co {
   --mute: var(--ink-2); --pale: rgba(27, 25, 22, 0.1);
-  --f1: clamp(38px, 4.5vw, 62px); --f2: clamp(32px, 3.8vw, 52px); --f3: clamp(26px, 2.8vw, 38px);
+  --f1: clamp(38px, 4vw, 54px); --f2: clamp(32px, 3.1vw, 42px); --f3: clamp(26px, 2.3vw, 32px);
   --f4: 24px; --f5: 20px; --f6: 18px; --f7: 16px;
-  --gap: 24px; --pad: 24px; --below: clamp(36px, 4vw, 56px); --half: repeat(2, minmax(0, 1fr)); --quarter: repeat(4, minmax(0, 1fr));
+  --gap: 24px; --pad: 24px; --below: clamp(36px, 3.6vw, 48px); --sec: clamp(72px, 7vw, 96px); --half: repeat(2, minmax(0, 1fr)); --quarter: repeat(4, minmax(0, 1fr));
 }
 .co { background: var(--canvas); font-size: var(--f6); line-height: 1.5; letter-spacing: -0.014em; overflow-x: clip; }
 .co b { font-weight: 600; }
@@ -15,8 +15,8 @@
 .co button, .co input { letter-spacing: inherit; }
 .co * { min-width: 0; }
 .co .w { width: min(var(--wide), 100% - 2 * var(--gutter)); margin-inline: auto; }
-.co section { padding-block: clamp(72px, 8.5vw, 120px); }
-.co section[id] { scroll-margin-top: calc(-1 * clamp(72px, 8.5vw, 120px) + 28px); }
+.co section { padding-block: var(--sec); }
+.co section[id] { scroll-margin-top: calc(28px - var(--sec)); }
 .co h1, .co h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
 .co h1 { font-size: var(--f1); }
 .co h2 { font-size: var(--f2); }
@@ -61,6 +61,8 @@
 
 .co .top .lead { color: var(--ink); }
 
+/* Big screens: the headings are calm beside the characters */
+@media (min-width: 901px) { .co h1, .co h2 { letter-spacing: -0.026em; line-height: 1.12; } }
 /* On a short laptop screen they are a little smaller, so their faces are in view */
 @media (max-height: 720px) and (min-width: 901px) { .co .four svg { width: min(100%, 204px); margin-top: 22px; } }
 
@@ -208,10 +210,14 @@
   .co .crowd { height: auto; aspect-ratio: 1 / 0.56; margin: 0; justify-content: flex-start; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
   .co .crowd::-webkit-scrollbar { display: none; }
   .co .crowd button { flex: 0 0 38vw; max-width: none; margin: 0 -2.2vw; scroll-snap-align: center; }
-  .co .crowd button:first-child { margin-left: 0; }
+  /* Nikita is first in the list and stands third here, so there is someone on either side of her */
+  .co .crowd button:first-child { order: 2; }
+  .co .crowd button:nth-child(n + 4) { order: 3; }
+  .co .crowd button:nth-child(2) { margin-left: 0; }
   .co .crowd button:last-child { margin-right: 0; }
 }
 @media (max-width: 560px) {
+  .co .say figcaption { min-height: 2.8em; }
   .co { --f4: 22px; --f5: 18px; --f6: 17px; --pad: 20px; }
   .co .think { min-height: 114px; padding: 14px; }
   .co .top { padding-block: 32px 24px; }
