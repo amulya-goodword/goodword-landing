@@ -21,8 +21,8 @@ const ranker = [[116, 122], [140, 151], [164, 180], [188, 209], [212, 238], [236
   + eyes(130, 92) + mouth(130, 132, 14);
 
 export const readers = [
-  { who: 'The recruiter', before: 'Forty resumes. All good. All the same.', after: 'Now I know what to ask.', art: svg(recruiter) },
-  { who: 'The AI agent', before: 'They all say “team player”.', after: 'Now I can quote their colleagues.', art: svg(agent) },
-  { who: 'The ATS', before: 'Another file.', after: 'Now I know the person too.', art: svg(ats) },
-  { who: 'The stack ranker', before: 'Same keyword. Again.', after: 'Now I can tell them apart.', art: svg(ranker) },
+  { who: 'The recruiter', before: 'Forty resumes. All good. All the same.', after: 'Now I know what they’re really like.', art: svg(recruiter) },
+  { who: 'The AI agent', before: 'They all say “team player”.', after: 'Now I know how they’ll fit into the team.', art: svg(agent) },
+  { who: 'The ATS', before: 'Another file.', after: 'Now there’s a person in the file.', art: svg(ats) },
+  { who: 'The stack ranker', before: 'Same keyword. Again.', after: 'Now I know who to meet first and why.', art: svg(ranker) },
 ];

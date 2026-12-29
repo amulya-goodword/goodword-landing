@@ -266,7 +266,7 @@
 @media (max-width: 560px) {
   .co .say figcaption { min-height: 2.8em; }
   .co { --f4: 22px; --f5: 18px; --f6: 17px; --pad: 20px; }
-  .co .think { min-height: 114px; padding: 14px; }
+  .co .think { min-height: 124px; padding: 14px; }
   .co .top { padding-block: 32px 24px; }
   .co .go { justify-content: space-between; }
   .co .seek-top { display: block; margin-top: 8px; font-size: var(--f7); color: var(--mute); }
