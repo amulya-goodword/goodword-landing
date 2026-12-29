@@ -1,0 +1,47 @@
+---
+// Six people behind six resumes that look the same. Tap one and the resume comes down.
+import { people, draw } from './people';
+const first = 4;
+const p = people[first];
+---
+<section class="ppl" aria-labelledby="ppl-h">
+  <div class="w g2">
+    <h2 id="ppl-h">We know you read resumes. Now read the people behind them.</h2>
+    <figure class="say" id="say" aria-live="polite">
+      <blockquote>“{p.q}”</blockquote>
+      <figcaption><b>About {p.n}</b><span>, from {p.w}</span></figcaption>
+      <i aria-hidden="true"></i>
+    </figure>
+  </div>
+  <p class="w tap">Tap a resume</p>
+  <div class="crowd" id="crowd">
+    {people.map((x, i) => (
+      <button type="button" aria-pressed={i === first ? 'true' : 'false'} aria-label={`See what a colleague says about ${x.n}`} data-n={x.n} data-q={x.q} data-w={x.w} set:html={draw(x)} />
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var say = document.getElementById('say'), all = [].slice.call(document.querySelectorAll('#crowd button'));
+    var quote = say.querySelector('blockquote'), name = say.querySelector('b'), from = say.querySelector('span'), now = 0;
+    // The little pointer under the words follows whoever is speaking.
+    function point() {
+      var a = say.getBoundingClientRect(), b = all[now].getBoundingClientRect();
+      say.style.setProperty('--t', Math.max(34, Math.min(a.width - 34, b.left + b.width / 2 - a.left)) + 'px');
+    }
+    all.forEach(function (b, i) {
+      if (b.getAttribute('aria-pressed') === 'true') now = i;
+      b.addEventListener('click', function () {
+        now = i;
+        all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        quote.textContent = '\u201C' + b.dataset.q + '\u201D';
+        name.textContent = 'About ' + b.dataset.n;
+        from.textContent = ', from ' + b.dataset.w;
+        point();
+      });
+    });
+    point();
+    addEventListener('resize', point);
+  })();
+</script>

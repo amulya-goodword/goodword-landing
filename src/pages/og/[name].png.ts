@@ -11,7 +11,8 @@ const semi = fs.readFileSync('node_modules/@fontsource/inter/files/inter-latin-6
 
 const PAGES: Record<string, [string, string]> = {
   default: ['Your resume says it.', 'They back it up.'],
-  home: ['Your good work', 'deserves a GoodWord.'],
+  home: ['Know more.', 'Take the right hiring decision.'],
+  'for-job-seekers': ['Your good work', 'deserves a GoodWord.'],
   'how-it-works': ['Three people who know your work.', 'One report.'],
   'resume-pro-max': ['Your resume and your references,', 'in one file.'],
   'resume-vs-goodword': ['Your resume alone', 'or with a GoodWord.'],
@@ -25,7 +26,7 @@ const PAGES: Record<string, [string, string]> = {
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
   return [
-    ...Object.entries(PAGES).map(([name, [line, gold]]) => ({ params: { name }, props: { line, gold, kicker: 'Verified references for your job applications' } })),
+    ...Object.entries(PAGES).map(([name, [line, gold]]) => ({ params: { name }, props: { line, gold, kicker: name === 'home' ? 'What their colleagues say, in one report' : 'Verified references for your job applications' } })),
     ...guides.map((g) => ({ params: { name: `guide-${g.id}` }, props: { line: g.data.title, gold: '', kicker: 'A GoodWord guide' } })),
   ];
 }

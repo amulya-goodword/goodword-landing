@@ -4,7 +4,7 @@
 export const sample = {
   id: 'GWORD-SAMPLE',
   generated: 'Generated 2 September 2026',
-  valid: 'Valid 12 months from issue',
+  valid: 'Indicative validity 12 months',
   candidate: {
     name: 'Aarav Mehta',
     first: 'Aarav',

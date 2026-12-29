@@ -1,0 +1,33 @@
+---
+// The ask. The site has no server of its own, so the form writes the email for the visitor and opens it in their mail app.
+import { SITE } from '../../config';
+---
+<section class="ask" id="talk" aria-labelledby="talk-h">
+  <div class="w g">
+    <div>
+      <h2 id="talk-h">What if every applicant came with an introduction?</h2>
+      <p class="lead">Try it on one open job.</p>
+    </div>
+    <form id="talk-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" data-to={SITE.email}>
+      <label for="talk-name">Your name<input id="talk-name" name="Name" autocomplete="name" required maxlength="120" /></label>
+      <label for="talk-email">Work email<input id="talk-email" name="Email" type="email" autocomplete="email" required maxlength="200" /></label>
+      <label for="talk-job">Which job are you hiring for?<input id="talk-job" name="Job" autocomplete="off" required maxlength="200" /></label>
+      <button class="btn btn-dark btn-lg" type="submit">Talk to us</button>
+      <p id="talk-note" role="status">This opens an email with your details filled in.</p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var f = document.getElementById('talk-form'), note = document.getElementById('talk-note');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(f), to = f.dataset.to;
+      var body = ['Hello,', '', 'We would like to try GoodWord on one open job.', '', 'Name: ' + d.get('Name'), 'Work email: ' + d.get('Email'), 'Job: ' + d.get('Job')].join('\r\n');
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Trying GoodWord on one open job') + '&body=' + encodeURIComponent(body);
+      note.textContent = 'Your email app should open now. If it does not, write to us at ' + to + '.';
+      if (window.gtag) gtag('event', 'talk_to_us', { page: 'home', transport_type: 'beacon' });
+    });
+  })();
+</script>

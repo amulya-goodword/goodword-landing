@@ -1,0 +1,38 @@
+---
+// Four words every resume uses. As they come into view each one gives way to what a colleague really said.
+// The words are taken as they are from the sample report.
+const cards = [
+  ['Problem solver', 'the person I gave the problems nobody had managed to frame', 'His manager'],
+  ['Team player', 'never promised something on our behalf without asking first', 'A peer'],
+  ['Natural leader', 'reviewed my first three documents line by line and never rewrote them for me', 'Someone in his team'],
+  ['Perfectionist', 'takes on too much himself when a launch is close', 'His manager, on where he could grow'],
+];
+---
+<section id="learn" aria-labelledby="learn-h">
+  <div class="w">
+    <h2 id="learn-h">Skills are on the resume.<br />Traits aren’t.</h2>
+    <ul class="turn" id="turn">
+      {cards.map(([word, said, who], i) => (
+        <li style={`--i:${i}`}>
+          <p class="word"><span class="sr-only">A resume says: </span>{word}</p>
+          <div class="said"><blockquote>“{said}”</blockquote><p>{who}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script is:inline>
+  // The cards start as resume words and turn once, when they are on screen. Without this script they are already turned.
+  (function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        setTimeout(function () { e.target.classList.remove('wait'); }, 900);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('#turn li').forEach(function (li) { li.classList.add('wait'); seen.observe(li); });
+  })();
+</script>

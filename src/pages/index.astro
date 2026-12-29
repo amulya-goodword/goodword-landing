@@ -1,16 +1,19 @@
 ---
+// The home page speaks to companies. The page for job seekers is at /for-job-seekers/.
 import Base from '../layouts/Base.astro';
-import HomeHero from '../components/home/HomeHero.astro';
-import Equation from '../components/home/Equation.astro';
-import HowItWorks from '../components/home/HowItWorks.astro';
-import Verified from '../components/home/Verified.astro';
-import Founder from '../components/home/Founder.astro';
-import Closing from '../components/home/Closing.astro';
-import { SITE, APP } from '../config';
+import '../styles/companies.css';
+import Readers from '../components/companies/Readers.astro';
+import People from '../components/companies/People.astro';
+import Traits from '../components/companies/Traits.astro';
+import WhoItHelps from '../components/companies/WhoItHelps.astro';
+import Trust from '../components/companies/Trust.astro';
+import HowItRuns from '../components/companies/HowItRuns.astro';
+import Rules from '../components/companies/Rules.astro';
+import TalkToUs from '../components/companies/TalkToUs.astro';
+import { SITE } from '../config';
 
-const title = 'GoodWord: verified references for your job applications';
-const description =
-  'Collect verified references from managers, peers and clients, and share them as one report with every job application.';
+const title = 'GoodWord: know more about the people you hire';
+const description = 'A resume says what people think of themselves. GoodWord adds what their colleagues say, in one short report for recruiters, hiring managers and the tools they use.';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -23,30 +26,27 @@ const schema = {
       url: `${SITE.url}/`,
       logo: `${SITE.url}/icon-512.png`,
       email: SITE.email,
-      slogan: SITE.signature,
+      slogan: SITE.companyLine,
       address: { '@type': 'PostalAddress', streetAddress: 'Tower 4, NESCO, Goregaon East', addressLocality: 'Mumbai', addressCountry: 'IN' },
       sameAs: [SITE.linkedin, SITE.instagram],
       founder: { '@type': 'Person', name: SITE.founder.name, jobTitle: 'Founder', sameAs: [SITE.founder.linkedin] },
     },
     { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-IN', publisher: { '@id': `${SITE.url}/#organization` } },
-    {
-      '@type': 'SoftwareApplication',
-      name: SITE.name,
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web',
-      url: `${APP.base}${APP.paths.register}`,
-      description,
-      publisher: { '@id': `${SITE.url}/#organization` },
-    },
   ],
 };
 ---
 <Base title={title} description={description} page="home" og="home">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
-  <HomeHero />
-  <Equation />
-  <HowItWorks />
-  <Verified />
-  <Founder />
-  <Closing />
+  <script is:inline slot="head">if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('only-resume');</script>
+  <div class="co">
+    <Readers />
+    <People />
+    <Traits />
+    <WhoItHelps />
+    <Trust />
+    <HowItRuns />
+    <Rules />
+    <TalkToUs />
+    <div class="seek"><div class="w"><p>Looking for a job? Your GoodWord is free. <span class="note">Everyone named on this page is a sample, not a real person.</span></p><a href="/for-job-seekers/">GoodWord for job seekers</a></div></div>
+  </div>
 </Base>

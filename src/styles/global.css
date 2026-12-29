@@ -6,9 +6,18 @@
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
+  src: url('/fonts/inter-gw-opsz.woff2') format('woff2-variations');
+  /* The 39 KB subset: basic Latin and the punctuation the site uses, with the size axis that gives big headings their own cut. Preloaded. */
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
   src: url('/fonts/inter-gw.woff2') format('woff2-variations');
-  /* The 19 KB subset: basic Latin and the punctuation the site uses. Preloaded. */
-  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013, U+2018-2019, U+201C-201D, U+2026, U+2192;
+  /* Fetched only if a page shows the arrow, which the subset above lacks */
+  unicode-range: U+2192;
 }
 @font-face {
   font-family: 'Inter';
@@ -35,22 +44,6 @@
   size-adjust: 107%;
   ascent-override: 90%;
   descent-override: 22%;
-  line-gap-override: 0%;
-}
-/* Headlines: Newsreader, a serif made for reading, cut down to basic Latin at display size. 24 KB, preloaded. */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/newsreader-gw.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Newsreader Fallback';
-  src: local('Georgia'), local('Times New Roman');
-  size-adjust: 102.2%;
-  ascent-override: 71.9%;
-  descent-override: 25.9%;
   line-gap-override: 0%;
 }
 
@@ -80,8 +73,7 @@
   --error-tint: #fef3f2;
 
   /* Type: fluid between a 360px and a 1280px viewport, never below 14px */
-  --font: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --serif: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --step--1: clamp(0.875rem, 0.8505rem + 0.1087vw, 0.9375rem);
   --step-0: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
   --step-1: clamp(1.125rem, 1.0516rem + 0.3261vw, 1.3125rem);
@@ -130,7 +122,8 @@ body {
   margin: 0;
   font-family: var(--font);
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.55;
+  letter-spacing: -0.014em;
   color: var(--ink);
   background: var(--canvas);
   -webkit-font-smoothing: antialiased;
@@ -147,14 +140,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .on-navy :focus-visible, .on-navy:focus-visible { outline-color: var(--gold); }
 ::selection { background: var(--gold-tint); }
 
-h1, h2, h3 { font-weight: 850; letter-spacing: -0.03em; line-height: 1.08; }
-/* The big headings are set in the serif, the way a printed page would be. Everything else stays in Inter. */
-h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.024em; line-height: 1.1; }
+/* The big headings use the same type as the text, semibold and a little tight, as in the app. */
+h1, h2 { font-weight: 600; letter-spacing: -0.028em; line-height: 1.08; text-wrap: balance; }
 h1 { font-size: var(--step-5); }
 h2 { font-size: var(--step-4); }
-h3 { font-size: var(--step-2); font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
-h4 { font-size: var(--step-1); font-weight: 750; letter-spacing: -0.01em; line-height: 1.3; }
-.display { font-family: var(--serif); font-size: var(--step-6); font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+h3 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+h4 { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.display { font-size: var(--step-6); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 .lede { font-size: var(--step-1); line-height: 1.55; color: var(--ink-2); max-width: var(--measure); }
 .meta { font-size: var(--step--1); color: var(--ink-3); }
 .eyebrow { font-size: var(--step--1); font-weight: 650; color: var(--gold-ink); }
@@ -182,7 +175,7 @@ h4 { font-size: var(--step-1); font-weight: 750; letter-spacing: -0.01em; line-h
 
 /* ---------- Wordmark ---------- */
 .wordmark { display: inline-block; font-size: 1.375rem; line-height: 1; color: var(--ink); }
-.wordmark svg { display: block; height: 0.76em; width: auto; }
+.wordmark svg { display: block; height: 0.7783em; width: auto; overflow: visible; }
 .wordmark-link { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .on-navy .wordmark { color: var(--on-navy); }
 
@@ -191,7 +184,7 @@ h4 { font-size: var(--step-1); font-weight: 750; letter-spacing: -0.01em; line-h
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   min-height: 3rem; padding: 0.75rem 1.375rem;
   border: 2px solid transparent; border-radius: 12px;
-  font-size: var(--step-0); font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
+  font-size: var(--step-0); font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 .btn:active { transform: translateY(1px); }
@@ -258,11 +251,12 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 @media (min-width: 48rem) { @supports (backdrop-filter: blur(8px)) { .site-header { background: rgba(244, 244, 242, 0.78); backdrop-filter: saturate(1.4) blur(10px); } } }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 4rem; }
 .site-nav { display: none; gap: var(--s-5); }
-.site-nav a { font-size: var(--step--1); font-weight: 650; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0; }
+.site-nav a, .header-actions .signin { white-space: nowrap; }
+.site-nav a { font-size: var(--step--1); font-weight: 500; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .header-actions { display: flex; align-items: center; gap: var(--s-2); }
-.header-actions .signin { display: none; font-size: var(--step--1); font-weight: 650; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0.75rem; }
-@media (min-width: 62rem) { .site-nav { display: flex; } .header-actions .signin { display: inline-block; } }
+.header-actions .signin { display: none; font-size: var(--step--1); font-weight: 500; text-decoration: none; color: var(--ink-2); padding: 0.5rem 0.75rem; }
+@media (min-width: 70rem) { .site-nav { display: flex; } .header-actions .signin { display: inline-block; } }
 
 /* The footer overlaps the navy band above it by a pixel, so the page background can never show through as a bright seam. */
 .site-footer { position: relative; margin-top: -1px; background: var(--ink); color: var(--on-navy); padding-block: var(--s-8) var(--s-6); border-top: 1px solid rgba(255, 255, 255, 0.1); }
@@ -289,7 +283,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 .menu-panel { position: absolute; right: 0; top: calc(100% + 0.75rem); width: min(18rem, calc(100vw - 2 * var(--gutter))); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-3); padding: var(--s-2); display: grid; }
 .menu-panel a { padding: 0.75rem 0.875rem; border-radius: 10px; font-weight: 650; text-decoration: none; color: var(--ink); }
 .menu-panel a:hover, .menu-panel a[aria-current='page'] { background: var(--canvas); }
-@media (min-width: 62rem) { .menu { display: none; } }
+@media (min-width: 70rem) { .menu { display: none; } }
 
 /* ---------- Inner pages ---------- */
 .page-head { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) var(--s-7); }
@@ -331,7 +325,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 /* The closing band */
 .cta-band { padding-block: var(--section); }
 .cta-band-in { display: grid; gap: var(--s-5); justify-items: start; }
-.cta-band h2 { font-size: var(--step-5); letter-spacing: -0.035em; max-width: 14ch; }
+.cta-band h2 { font-size: var(--step-5); letter-spacing: -0.028em; max-width: 14ch; }
 @media (max-width: 30rem) { .cta-band .btn { width: 100%; } }
 .cta-free { margin-top: calc(var(--s-2) * -1); font-size: var(--step--1); color: var(--on-navy-2); }
 

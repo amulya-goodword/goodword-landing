@@ -1,0 +1,38 @@
+---
+// The header of the company home page: the same bar, logo and buttons as every other page, with this page's own links.
+import AppLink from '../AppLink.astro';
+import Wordmark from '../Wordmark.astro';
+const links = [
+  { href: '#learn', label: 'What you learn' },
+  { href: '#who', label: 'Who it helps' },
+  { href: '#how', label: 'How it works' },
+  { href: '#trust', label: 'Trust' },
+  { href: '/for-job-seekers/', label: 'For job seekers' },
+];
+---
+<header class="site-header co-head">
+  <div class="wrap bar">
+    <a class="wordmark-link" href="/" aria-label="GoodWord home"><Wordmark decorative /></a>
+    <nav class="site-nav" aria-label="Main">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <div class="header-actions">
+      <AppLink to="login" page="home" section="header" class="signin">Sign in</AppLink>
+      <a class="btn btn-primary btn-sm" href="#talk">Talk to us</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="All pages">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <AppLink to="login" page="home" section="menu">Sign in</AppLink>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script is:inline>
+  // On a phone, picking a section closes the menu so the section can be seen.
+  (function () {
+    var menu = document.querySelector('.co-head .menu');
+    menu.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) menu.open = false; });
+  })();
+</script>

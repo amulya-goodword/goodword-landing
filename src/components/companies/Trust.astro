@@ -1,0 +1,15 @@
+---
+// Four short promises. Every one must stay true of the product.
+const facts = [
+  ['M4 20l4-1L19 8l-3-3L5 16l-1 4Z M4 4l16 16', 'Candidates can’t edit a word'],
+  ['M12 12a4 4 0 100-8 4 4 0 000 8Z M4 21c0-4 3-7 8-7s8 3 8 7', 'You see how each person knows them'],
+  ['M5 20V11M12 20V4M19 20v-6 M3 3l18 18', 'No scores from us'],
+  ['M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6Z', 'Not a background check'],
+];
+---
+<section class="tw" id="trust" aria-labelledby="trust-h">
+  <div class="w">
+    <h2 id="trust-h">Don’t take their word for it.<br /><span>Take their team’s.</span></h2>
+    <ul>{facts.map(([d, t]) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{t}</li>)}</ul>
+  </div>
+</section>

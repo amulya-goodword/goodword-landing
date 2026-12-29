@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import Equation from '../components/home/Equation.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Verified from '../components/home/Verified.astro';
+import Founder from '../components/home/Founder.astro';
+import Closing from '../components/home/Closing.astro';
+import { SITE, APP } from '../config';
+
+const title = 'GoodWord for job seekers: verified references for your applications';
+const description =
+  'Collect verified references from managers, peers and clients, and share them as one report with every job application.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: SITE.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: `${APP.base}${APP.paths.register}`,
+      description,
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
+  ],
+};
+---
+<Base title={title} description={description} page="for_job_seekers" og="for-job-seekers">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <HomeHero />
+  <Equation />
+  <HowItWorks />
+  <Verified />
+  <Founder />
+  <Closing />
+</Base>

@@ -1,0 +1,61 @@
+---
+// One report, four readers, one shown at a time. Without scripts all four are listed one under the other.
+const tabs = ['Recruiter', 'AI agent', 'ATS', 'Stack ranker'];
+---
+<section class="rd" id="who" aria-labelledby="who-h">
+  <div class="w">
+    <h2 id="who-h">One report. Everyone who decides can use it.</h2>
+    <div class="tabs" role="tablist" aria-label="Who reads it" id="tabs">
+      {tabs.map((t, i) => <button type="button" role="tab" id={`tab-${i}`} aria-controls={`pan-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>)}
+    </div>
+    <div class="stage">
+      <div class="pane" role="tabpanel" id="pan-0" aria-labelledby="tab-0">
+        <h3>Knows what to ask in the interview.</h3>
+        <div class="ui real"><img src="/img/app-report-summary.webp" srcset="/img/app-report-summary-half.webp 488w, /img/app-report-summary.webp 976w" sizes="(min-width: 57rem) 34rem, 84vw" width="976" height="816" loading="lazy" decoding="async" alt="From the sample report: Brings order to unclear situations and keeps a team steady under pressure. He would grow most by delegating earlier. All 3 referees would want Aarav on their team again." /></div>
+      </div>
+      <div class="pane" role="tabpanel" id="pan-1" aria-labelledby="tab-1">
+        <h3>Answers with a source, not a guess.</h3>
+        <div class="ui chat">
+          <p class="me">What does Aarav do when a date can’t be met?</p>
+          <div class="ai">He “asked what we would have to cut to keep it”.<small>Source: a peer, 1 to 2 years together</small></div>
+          <p class="me">Would they work with him again?</p>
+          <div class="ai">All three said yes.<small>Source: 3 references</small></div>
+        </div>
+      </div>
+      <div class="pane" role="tabpanel" id="pan-2" aria-labelledby="tab-2">
+        <h3>Holds the person, not only the file.</h3>
+        <div class="ui"><p class="hd">Aarav Mehta</p><dl><dt>Resume</dt><dd>Received</dd><dt>GoodWord</dt><dd>3 references</dd><dt>From a manager</dt><dd>Yes</dd><dt>Would work with him again</dt><dd>3 of 3</dd></dl></div>
+      </div>
+      <div class="pane" role="tabpanel" id="pan-3" aria-labelledby="tab-3">
+        <h3>Has more to rank on than a keyword.</h3>
+        <div class="ui"><ul class="rk">
+          <li><b>1. Aarav Mehta</b><span>6 of 6 skills</span><em>“never promised something on our behalf without asking first”</em></li>
+          <li><b>2. Nisha Verma</b><span>6 of 6 skills</span><em>“the calmest voice in the room”</em></li>
+          <li><b>3. Rohan Das</b><span>6 of 6 skills</span><em>“New joiners went to him first”</em></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('#tabs button'));
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        document.getElementById('pan-' + k).hidden = k !== i;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -9;
+        if (to > -9) { e.preventDefault(); pick((to + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(0);
+  })();
+</script>

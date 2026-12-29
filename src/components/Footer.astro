@@ -10,15 +10,14 @@ const { page } = Astro.props;
     <div class="footer-grid">
       <div class="stack" style="--stack: var(--s-3)">
         <a class="wordmark-link" href="/" aria-label="GoodWord home"><Wordmark decorative /></a>
-        <p class="gold-text" style="font-weight:700">{SITE.signature}</p>
+        <p class="gold-text" style="font-weight:700">{page === 'home' ? SITE.companyLine : SITE.signature}</p>
         <p class="meta">{SITE.company}<br />{SITE.address}</p>
         <p class="meta"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
       <nav aria-label="Product">
         <h2>Product</h2>
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/how-it-works/">How it works</a></li>
+                    <li><a href="/how-it-works/">How it works</a></li>
           <li><AppLink to="sample" page={page} section="footer">Sample report</AppLink></li>
           <li><a href="/resume-pro-max/">Resume Pro Max</a></li>
           <li><a href="/resume-vs-goodword/">Resume vs GoodWord</a></li>
@@ -28,6 +27,8 @@ const { page } = Astro.props;
       <nav aria-label="For you">
         <h2>For you</h2>
         <ul>
+          <li><a href="/">For companies</a></li>
+          <li><a href="/for-job-seekers/">For job seekers</a></li>
           <li><a href="/for-referees/">For referees</a></li>
           <li><a href="/for-recruiters/">For recruiters</a></li>
           <li><a href="/guides/">Guides</a></li>

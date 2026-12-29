@@ -1,0 +1,17 @@
+---
+// Four of the choices a company makes. The ones marked true are shown as picked.
+const rules: [string, [string, boolean][]][] = [
+  ['Who counts', [['3 references', true], ['A manager', true], ['A client', false], ['Recent work', true]]],
+  ['When to ask', [['As soon as you add them', false], ['When you press send', true]]],
+  ['Who can read', [['The recruiter', true], ['The hiring manager', true], ['The whole team', false]]],
+  ['How long you keep it', [['6 months', false], ['12 months', true], ['3 years if hired', true]]],
+];
+---
+<section class="ct" aria-labelledby="rules-h">
+  <div class="w duo">
+    <div><h2 id="rules-h">Your hiring,<br />your rules.</h2><p class="lead">Or no rules at all.</p></div>
+    <ul class="set">
+      {rules.map(([h, picks]) => <li><h3>{h}</h3><div class="ch">{picks.map(([t, on]) => <span class:list={[on && 'picked']}>{t}</span>)}</div></li>)}
+    </ul>
+  </div>
+</section>

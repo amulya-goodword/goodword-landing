@@ -26,7 +26,7 @@ const steps = [
               <p>{s.d}</p>
               {s.k === 'unlock' && (
                 <div class="deck-cta">
-                  <AppLink to="register" page="home" section="how" class="btn btn-primary btn-lg">Start my GoodWord <Arrow /></AppLink>
+                  <AppLink to="register" page="for_job_seekers" section="how" class="btn btn-primary btn-lg">Start my GoodWord <Arrow /></AppLink>
                 </div>
               )}
             </div>
@@ -45,7 +45,7 @@ const steps = [
     </div>
 
     <div class="how-more">
-      <AppLink to="register" page="home" section="how" class="btn btn-primary btn-lg how-more-btn">Start my GoodWord <Arrow /></AppLink>
+      <AppLink to="register" page="for_job_seekers" section="how" class="btn btn-primary btn-lg how-more-btn">Start my GoodWord <Arrow /></AppLink>
       <a class="link" href="/how-it-works/">How it works, step by step</a>
     </div>
   </div>
@@ -74,7 +74,7 @@ const steps = [
   .deck-copy { display: grid; gap: var(--s-3); justify-items: start; }
   .deck-n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: var(--on-navy); font-weight: 850; line-height: 1; }
   .is-navy .deck-n { background: var(--gold); color: var(--ink); }
-  .deck-copy h3 { font-family: var(--serif); font-size: var(--step-4); font-weight: 500; letter-spacing: -0.02em; line-height: 1.06; max-width: 14ch; }
+  .deck-copy h3 { font-size: var(--step-4); font-weight: 650; letter-spacing: -0.028em; line-height: 1.06; max-width: 14ch; }
   .deck-copy p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 30ch; }
   .is-navy .deck-copy p { color: var(--on-navy-2); }
   .deck-visual { display: grid; color: var(--ink); }

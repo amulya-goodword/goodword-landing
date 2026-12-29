@@ -6,6 +6,7 @@ export const SITE = {
   lang: 'en-IN',
   tagline: 'Your good work deserves a GoodWord.',
   signature: 'Apply to jobs with a GoodWord.',
+  companyLine: 'Know more. Take the right hiring decision.',
   company: 'GoodWord Technologies Private Limited',
   address: 'Tower 4, NESCO, Goregaon East, Mumbai',
   email: 'hello@goodword.tech',

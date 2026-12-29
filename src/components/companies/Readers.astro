@@ -1,0 +1,215 @@
+---
+// The opening: the four who read an application, first with only a resume and then with a GoodWord.
+// The page is written in its "with a GoodWord" state. The script in the head turns it back to "only a resume"
+// before anything is drawn, and the one below brings it forward again. Without scripts the good state simply stays.
+---
+<section class="hero" aria-labelledby="co-h">
+  <div class="w top">
+    <div class="top-in">
+      <h1 id="co-h">Know more. Take the right hiring decision.</h1>
+      <div>
+        <p class="lead">A resume is what people say about themselves.<br />A GoodWord is what their colleagues say.</p>
+        <p class="seek-top">Looking for a job? <a href="/for-job-seekers/">Go here</a></p>
+      </div>
+    </div>
+    <div class="switch" role="group" aria-label="What they have to go on">
+      <button type="button" id="sw-resume" aria-pressed="false">Only a resume</button>
+      <button type="button" id="sw-goodword" aria-pressed="true">With a GoodWord</button>
+    </div>
+  </div>
+  <ul class="w four">
+    <li>
+      <div class="think"><b>The recruiter</b><span class="n1">Forty resumes. All good. All the same.</span><span class="y1">Now I know what to ask.</span></div>
+      <svg viewBox="0 0 260 270" aria-hidden="true">
+<circle cx="130" cy="34" r="22" fill="#241713"/>
+<path d="M82 118c-6-50 18-74 48-74s54 24 48 74Z" fill="#241713"/>
+<path d="M22 270c0-64 24-92 70-102l38 10 38-10c46 10 70 38 70 102Z" fill="#1b1916"/>
+<path d="M168 168c46 10 70 38 70 102h-40c2-46-8-84-30-102Z" fill="#ffffff1a"/>
+<path d="M110 150h40v36c0 12-8 20-20 20s-20-8-20-20Z" fill="#d6a077"/>
+<path d="m104 184 26 26 26-26 12 8-24 34-14-12-14 12-24-34Z" fill="#fff"/>
+<ellipse cx="85" cy="114" rx="8" ry="12" fill="#d6a077"/>
+<ellipse cx="175" cy="114" rx="8" ry="12" fill="#d6a077"/>
+<path d="M87 100c0-32 18-46 43-46s43 14 43 46c0 42-17 70-43 70s-43-28-43-70Z" fill="#d6a077"/>
+<path d="M87 106c2-28 20-40 43-44 23 4 41 16 43 44 8-42-13-66-43-66s-51 24-43 66Z" fill="#241713"/>
+<path d="M130 112c-4 7-5 12-2 15h6" fill="none" stroke="#00000045" stroke-width="3" stroke-linecap="round"/>
+<g class="n1">
+<path d="M104 110h13M143 110h13" stroke="#1b1916" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M118 146h24" stroke="#5a2a1a" stroke-width="4" stroke-linecap="round"/>
+<path d="M101 95h17M142 95h17" stroke="#1b1916" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g class="y1">
+<circle cx="111" cy="109" r="5" fill="#1b1916"/>
+<circle cx="149" cy="109" r="5" fill="#1b1916"/>
+<path d="M116 141c8 9 20 9 28 0" fill="none" stroke="#5a2a1a" stroke-width="4" stroke-linecap="round"/>
+<path d="M102 93c5-5 12-5 16-2M142 91c4-3 11-3 16 2" fill="none" stroke="#1b1916" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="none" stroke="#1b1916" stroke-width="3.2">
+<circle cx="111" cy="109" r="14"/>
+<circle cx="149" cy="109" r="14"/>
+<path d="M125 107c3-2 7-2 10 0"/>
+</g>
+</svg>
+    </li>
+    <li>
+      <div class="think"><b>The AI agent</b><span class="n1">They all say “team player”.</span><span class="y1">Now I can quote his colleagues.</span></div>
+      <svg viewBox="0 0 260 270" aria-hidden="true">
+<path d="M130 44V22" stroke="#1b1916" stroke-width="6"/>
+<circle class="n1" cx="130" cy="16" r="10" fill="#a9a59e"/>
+<circle class="y1" cx="130" cy="16" r="10" fill="#fff"/>
+<rect x="26" y="100" width="18" height="44" rx="9" fill="#37332d"/>
+<rect x="216" y="100" width="18" height="44" rx="9" fill="#2b2823"/>
+<path d="M56 270c0-46 20-70 50-76h48c30 6 50 30 50 76Z" fill="#37332d"/>
+<path d="M154 194c30 6 50 30 50 76h-34c0-38-4-62-16-76Z" fill="#00000024"/>
+<rect x="112" y="180" width="36" height="22" fill="#2b2823"/>
+<rect x="40" y="44" width="180" height="144" rx="40" fill="#4f4a42"/>
+<path d="M180 44q40 0 40 40v64q0 40-40 40h-14q36-6 36-44V84q0-34-36-40Z" fill="#00000022"/>
+<rect x="58" y="64" width="144" height="104" rx="26" fill="#1b1916"/>
+<g class="n1" stroke="#a9a59e" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M86 108h22M152 108h22M112 142h36"/>
+</g>
+<g class="y1" stroke="#d4a442" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M86 112c4-12 18-12 22 0M152 112c4-12 18-12 22 0M108 136c12 12 32 12 44 0"/>
+</g>
+<rect x="104" y="226" width="52" height="28" rx="8" fill="#fff"/>
+<path d="M114 236h32M114 244h20" stroke="#a9a59e" stroke-width="4" stroke-linecap="round"/>
+</svg>
+    </li>
+    <li>
+      <div class="think"><b>The ATS</b><span class="n1">Another file.</span><span class="y1">Now I know the person too.</span></div>
+      <svg viewBox="0 0 260 270" aria-hidden="true">
+<g>
+<path d="M66 62h54l8-14h34v40H66Z" fill="#fff"/>
+<path d="M96 40h70l8-12h26v60H96Z" fill="#f1ede4"/>
+<path class="y1" d="M80 20h62l8-12h28v70H80Z" fill="#1b1916" stroke="#fff" stroke-width="4"/>
+<path class="y1" d="M96 38h50M96 50h36" stroke="#d4a442" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect x="40" y="70" width="180" height="200" rx="10" fill="#e4dfd4"/>
+<path d="M186 70h24q10 0 10 10v190h-34Z" fill="#00000026"/>
+<rect x="30" y="66" width="200" height="22" rx="7" fill="#faf7f2"/>
+<g fill="#faf7f2">
+<rect x="54" y="98" width="152" height="82" rx="8"/>
+<rect x="54" y="190" width="152" height="80" rx="8"/>
+</g>
+<path d="M112 212h36v12h-36Z" fill="#d4a442"/>
+<rect x="104" y="236" width="52" height="11" rx="5.5" fill="#1b1916"/>
+<g class="n1">
+<circle cx="102" cy="130" r="13" fill="#fff"/>
+<circle cx="102" cy="133" r="6.5" fill="#1b1916"/>
+<path d="M87 115h30v16h-30Z" fill="#faf7f2"/>
+<path d="M89 131h26" stroke="#1b1916" stroke-width="4" stroke-linecap="round"/>
+<circle cx="158" cy="130" r="13" fill="#fff"/>
+<circle cx="158" cy="133" r="6.5" fill="#1b1916"/>
+<path d="M143 115h30v16h-30Z" fill="#faf7f2"/>
+<path d="M145 131h26" stroke="#1b1916" stroke-width="4" stroke-linecap="round"/>
+<path d="M116 162h28" fill="none" stroke="#1b1916" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="y1">
+<circle cx="102" cy="130" r="13" fill="#fff"/>
+<circle cx="102" cy="130" r="6.5" fill="#1b1916"/>
+<circle cx="158" cy="130" r="13" fill="#fff"/>
+<circle cx="158" cy="130" r="6.5" fill="#1b1916"/>
+<path d="M112 156c10 12 26 12 36 0" fill="none" stroke="#1b1916" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
+    </li>
+    <li>
+      <div class="think"><b>The stack ranker</b><span class="n1">Same keyword. Again.</span><span class="y1">Now I can tell them apart.</span></div>
+      <svg viewBox="0 0 260 270" aria-hidden="true">
+<g transform="translate(0 0)">
+<rect x="44" y="252" width="172" height="17" rx="3" fill="#fff" stroke="#cfcac0"/>
+<rect x="188" y="252" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(7 0)">
+<rect x="44" y="235" width="172" height="17" rx="3" fill="#efece5" stroke="#cfcac0"/>
+<rect x="188" y="235" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(-6 0)">
+<rect x="44" y="218" width="172" height="17" rx="3" fill="#fff" stroke="#cfcac0"/>
+<rect x="188" y="218" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(4 0)">
+<rect x="44" y="201" width="172" height="17" rx="3" fill="#efece5" stroke="#cfcac0"/>
+<rect x="188" y="201" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(-9 0)">
+<rect x="44" y="184" width="172" height="17" rx="3" fill="#fff" stroke="#cfcac0"/>
+<rect x="188" y="184" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(6 0)">
+<rect x="44" y="167" width="172" height="17" rx="3" fill="#efece5" stroke="#cfcac0"/>
+<rect x="188" y="167" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(-3 0)">
+<rect x="44" y="150" width="172" height="17" rx="3" fill="#fff" stroke="#cfcac0"/>
+<rect x="188" y="150" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(8 0)">
+<rect x="44" y="133" width="172" height="17" rx="3" fill="#efece5" stroke="#cfcac0"/>
+<rect x="188" y="133" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(-5 0)">
+<rect x="44" y="116" width="172" height="17" rx="3" fill="#fff" stroke="#cfcac0"/>
+<rect x="188" y="116" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(3 0)">
+<rect x="44" y="99" width="172" height="17" rx="3" fill="#efece5" stroke="#cfcac0"/>
+<rect x="188" y="99" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(-7 0)">
+<rect x="44" y="82" width="172" height="17" rx="3" fill="#fff" stroke="#cfcac0"/>
+<rect x="188" y="82" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g transform="translate(5 0)">
+<rect x="44" y="65" width="172" height="17" rx="3" fill="#efece5" stroke="#cfcac0"/>
+<rect x="188" y="65" width="28" height="17" rx="3" fill="#00000026"/>
+</g>
+<g class="n1">
+<path d="M96 65V26" stroke="#1b1916" stroke-width="5" stroke-linecap="round"/>
+<path d="M96 26h52l-12 13 12 13H96Z" fill="#a9a59e"/>
+</g>
+<g class="y1">
+<path d="M96 65V26" stroke="#1b1916" stroke-width="5" stroke-linecap="round"/>
+<path d="M96 24h64l-13 15 13 15H96Z" fill="#1b1916"/>
+</g>
+<rect x="66" y="112" width="128" height="92" rx="24" fill="#1b1916"/>
+<g class="n1">
+<circle cx="103" cy="146" r="13" fill="#fff"/>
+<circle cx="103" cy="149" r="6.5" fill="#1b1916"/>
+<path d="M88 131h30v16h-30Z" fill="#1b1916"/>
+<path d="M90 147h26" stroke="#d4a442" stroke-width="4" stroke-linecap="round"/>
+<circle cx="157" cy="146" r="13" fill="#fff"/>
+<circle cx="157" cy="149" r="6.5" fill="#1b1916"/>
+<path d="M142 131h30v16h-30Z" fill="#1b1916"/>
+<path d="M144 147h26" stroke="#d4a442" stroke-width="4" stroke-linecap="round"/>
+<path d="M114 182h32" fill="none" stroke="#d4a442" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="y1">
+<circle cx="103" cy="146" r="13" fill="#fff"/>
+<circle cx="103" cy="146" r="6.5" fill="#1b1916"/>
+<circle cx="157" cy="146" r="13" fill="#fff"/>
+<circle cx="157" cy="146" r="6.5" fill="#1b1916"/>
+<path d="M110 174c10 14 30 14 40 0" fill="none" stroke="#d4a442" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
+    </li>
+  </ul>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement, resume = document.getElementById('sw-resume'), goodword = document.getElementById('sw-goodword');
+    function show(withGoodWord) {
+      clearTimeout(timer);
+      root.classList.toggle('only-resume', !withGoodWord);
+      resume.setAttribute('aria-pressed', String(!withGoodWord));
+      goodword.setAttribute('aria-pressed', String(withGoodWord));
+    }
+    var timer;
+    resume.addEventListener('click', function () { show(false); });
+    goodword.addEventListener('click', function () { show(true); });
+    if (root.classList.contains('only-resume')) {
+      show(false);
+      timer = setTimeout(function () { show(true); }, 2600);
+    }
+  })();
+</script>
