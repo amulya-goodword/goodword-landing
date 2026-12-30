@@ -5,6 +5,8 @@ answer: An experience letter is issued by your employer on company letterhead. I
 published: 2026-10-18
 updated: 2026-10-18
 author: GoodWord Team
+topic: letters
+order: 2
 related: [reference-letter-vs-experience-letter-vs-relieving-letter, relieving-letter-not-given, reference-letter-format]
 ---
 

@@ -6,6 +6,7 @@ published: 2026-12-30
 updated: 2026-12-30
 author: GoodWord Team
 audience: companies
+topic: hiring
 order: 1
 related: [innovation-in-recruitment, reference-check-vs-background-verification]
 ---

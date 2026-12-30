@@ -5,6 +5,7 @@ answer: The best way to find a job is through people who know your work, because
 published: 2026-10-06
 updated: 2026-12-30
 author: GoodWord Team
+topic: job
 order: 1
 related: [best-way-to-apply-for-jobs, how-to-ask-for-a-reference, references-on-a-resume, reference-when-your-manager-has-left]
 ---

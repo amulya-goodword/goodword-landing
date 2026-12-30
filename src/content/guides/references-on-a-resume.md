@@ -5,6 +5,8 @@ answer: No. Do not list referees on your resume. Leave out the line "References 
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: references
+order: 3
 related: [best-way-to-get-a-job, how-to-ask-for-a-reference, reference-check-vs-background-verification]
 ---
 

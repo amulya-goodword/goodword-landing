@@ -5,6 +5,8 @@ answer: Be plain about the break. Put one line on your resume with the dates and
 published: 2026-10-18
 updated: 2026-10-18
 author: GoodWord Team
+topic: job
+order: 4
 related: [reference-when-your-manager-has-left, how-to-ask-for-a-reference, best-way-to-get-a-job]
 ---
 

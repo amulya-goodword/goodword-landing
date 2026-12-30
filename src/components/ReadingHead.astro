@@ -1,0 +1,16 @@
+---
+// The gold opening of a guide, a use case and their two lists: the title on the left, what it comes to on the right.
+import '../styles/reading.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { trail: { href: string; label: string }[]; title: string; lede?: string }
+const { trail, title, lede } = Astro.props;
+---
+<header class="rd-top">
+  <div class="wrap">
+    <Breadcrumbs trail={trail} />
+    <div class:list={['rd-two', lede && 'rd-line']}>
+      <div><h1>{title}</h1><slot name="under" /></div>
+      {lede ? <p class="lede">{lede}</p> : <slot />}
+    </div>
+  </div>
+</header>

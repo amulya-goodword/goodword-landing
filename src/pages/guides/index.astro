@@ -1,36 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import ReadingHead from '../../components/ReadingHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
-const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order || b.data.published.getTime() - a.data.published.getTime());
-const groups = [
-  { id: 'hiring', name: 'For hiring teams', items: guides.filter((g) => g.data.audience === 'companies') },
-  { id: 'jobs', name: 'For job seekers', items: guides.filter((g) => g.data.audience === 'job-seekers') },
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const topics = [
+  { id: 'hiring', name: 'For hiring teams' },
+  { id: 'job', name: 'Finding a job' },
+  { id: 'references', name: 'References' },
+  { id: 'letters', name: 'Letters and documents' },
 ];
 const title = 'Guides to hiring and finding a job in India';
 const description = 'Practical guides for India. For hiring teams: shortlisting and what is new in recruitment. For job seekers: finding a job, applying and asking for references.';
 ---
 <Base title={title} description={description} page="guides" og="guides">
-  <PageHead trail={[{ href: '/guides/', label: 'Guides' }]} eyebrow="Guides" title="Straight answers, whichever side you are on." lede="Each guide answers one question, in its first paragraph. Useful whether or not you ever use GoodWord." />
-  <section class="section" style="padding-top: 0">
-    <div class="wrap stack" style="--stack: var(--s-8)">
-      {groups.map((group) => (
-      <div aria-labelledby={`g-${group.id}`} role="group">
-      <h2 id={`g-${group.id}`} class="guide-group">{group.name}</h2>
-      <div class="facts-grid three">
-        {group.items.map((g) => (
-          <article class="card card-raised guide-card">
-            <h3><a href={`/guides/${g.id}/`}>{g.data.title}</a></h3>
-            <p>{g.data.description}</p>
-            <span class="link" aria-hidden="true">Read the guide</span>
-          </article>
-        ))}
-      </div>
-      {group.id === 'hiring' && <p class="guide-more">Hiring for something specific? <a class="link" href="/use-cases/">See the use cases</a></p>}
-      </div>
-      ))}
-    </div>
-  </section>
+  <ReadingHead trail={[{ href: '/guides/', label: 'Guides' }]} title="Straight answers, whichever side you are on." lede="Each guide answers one question, in its first paragraph. Useful whether or not you ever use GoodWord." />
+  <div class="wrap rd-body">
+    {topics.map((t) => (
+      <section class="rd-row" id={t.id} aria-labelledby={`g-${t.id}`}>
+        <div class="rd-side">
+          <h2 id={`g-${t.id}`}>{t.name}</h2>
+          {t.id === 'hiring' && <p class="rd-more">Hiring for something specific? <a class="link" href="/use-cases/">See the use cases</a></p>}
+        </div>
+        <ul class="rd-list">
+          {guides.filter((g) => g.data.topic === t.id).map((g) => <li><h3><a href={`/guides/${g.id}/`}>{g.data.title}</a></h3><p>{g.data.description}</p></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
   <CtaBand page="guides" />
 </Base>

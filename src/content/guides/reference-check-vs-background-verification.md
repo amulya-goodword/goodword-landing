@@ -5,6 +5,8 @@ answer: A background verification checks facts. It confirms your identity, where
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: references
+order: 6
 related: [reference-when-your-manager-has-left, reference-letter-vs-experience-letter-vs-relieving-letter]
 ---
 

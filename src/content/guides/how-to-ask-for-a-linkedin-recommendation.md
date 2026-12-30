@@ -5,6 +5,8 @@ answer: Ask someone who worked with you closely, send the request through Linked
 published: 2026-10-18
 updated: 2026-10-18
 author: GoodWord Team
+topic: references
+order: 4
 related: [how-to-ask-for-a-reference, how-to-write-a-reference-for-a-colleague, best-way-to-get-a-job]
 ---
 

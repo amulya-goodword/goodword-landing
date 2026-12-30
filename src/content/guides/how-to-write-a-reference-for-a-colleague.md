@@ -5,6 +5,8 @@ answer: Say how you know them, give one or two specific examples of their work a
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: references
+order: 5
 related: [reference-letter-format, how-to-ask-for-a-reference, reference-check-vs-background-verification]
 ---
 

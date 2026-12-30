@@ -5,6 +5,8 @@ answer: First make sure nothing is pending from your side, such as notice, hando
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: letters
+order: 1
 related: [reference-letter-vs-experience-letter-vs-relieving-letter, reference-check-vs-background-verification, reference-when-your-manager-has-left]
 ---
 

@@ -5,6 +5,8 @@ answer: Ask the same manager. Leaving the company does not stop them being your 
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: references
+order: 2
 related: [how-to-ask-for-a-reference, reference-check-vs-background-verification]
 ---
 

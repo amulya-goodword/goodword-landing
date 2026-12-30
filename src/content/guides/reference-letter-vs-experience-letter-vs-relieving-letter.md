@@ -5,6 +5,8 @@ answer: An experience letter confirms where you worked, for how long and in what
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: letters
+order: 4
 related: [relieving-letter-not-given, reference-letter-format, reference-check-vs-background-verification]
 ---
 

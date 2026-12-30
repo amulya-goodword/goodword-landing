@@ -5,6 +5,7 @@ answer: Apply to fewer jobs and do each one properly. Pick roles where you meet 
 published: 2026-12-30
 updated: 2026-12-30
 author: GoodWord Team
+topic: job
 order: 2
 related: [best-way-to-get-a-job, how-to-follow-up-on-a-job-application, references-on-a-resume]
 ---

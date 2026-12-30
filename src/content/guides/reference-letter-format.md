@@ -5,6 +5,8 @@ answer: A reference letter has six parts. The date and the writer's details, a g
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: letters
+order: 3
 related: [how-to-write-a-reference-for-a-colleague, reference-letter-vs-experience-letter-vs-relieving-letter, how-to-ask-for-a-reference]
 ---
 

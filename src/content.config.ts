@@ -14,10 +14,12 @@ const guides = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date(),
     author: z.string(),
-    /** Who the guide is written for. It decides the header, the closing ask and the group it is listed in. */
+    /** Who the guide is written for. It decides the header and the closing ask. */
     audience: z.enum(['companies', 'job-seekers']).default('job-seekers'),
+    /** The group it is listed in on the Guides page. */
+    topic: z.enum(['hiring', 'job', 'references', 'letters']),
     /** Place in its group on the Guides page and on the company home page, lowest first. */
-    order: z.number().default(99),
+    order: z.number(),
     /** File names of other guides to link at the end. */
     related: z.array(z.string()).default([]),
   }),

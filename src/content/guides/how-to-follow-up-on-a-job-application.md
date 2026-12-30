@@ -5,6 +5,8 @@ answer: Wait about a week after applying, then send one short, polite message to
 published: 2026-10-18
 updated: 2026-10-18
 author: GoodWord Team
+topic: job
+order: 3
 related: [best-way-to-apply-for-jobs, best-way-to-get-a-job, references-on-a-resume, how-to-ask-for-a-reference]
 ---
 

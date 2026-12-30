@@ -5,6 +5,8 @@ answer: Ask someone who has seen your work up close, ask before you need it and 
 published: 2026-10-06
 updated: 2026-10-06
 author: GoodWord Team
+topic: references
+order: 1
 related: [best-way-to-get-a-job, reference-when-your-manager-has-left, how-to-write-a-reference-for-a-colleague]
 ---
 
