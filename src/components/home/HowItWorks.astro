@@ -1,13 +1,13 @@
 ---
-// Three steps as a deck of cards. Each card holds a piece of the product, and as you scroll the next one
-// slides up over the last. A small rail at the foot of the screen shows which step you are on.
+// Three steps as three cards, one after another. Each holds a piece of the product.
+// They stay still: they used to slide over each other while scrolling, which felt like the page was catching.
 import AppLink from '../AppLink.astro';
 import StepMock from './StepMock.astro';
 import Arrow from '../Arrow.astro';
 const steps = [
-  { k: 'invite', v: 'shot-invite', tone: 'canvas', rail: 'Invite', t: 'Invite up to 5 people', d: 'Former managers, peers and clients. You choose who. Nobody else is contacted.' },
-  { k: 'answer', v: 'shot-referee', tone: 'navy', rail: 'Answer', t: 'They answer in about 5 minutes', d: 'Each one gets a private link and a short questionnaire to answer in their own words. We remind them on day 3 and day 7.' },
-  { k: 'unlock', v: 'shot-report', tone: 'gold', rail: 'Report', t: 'Three answers make your report', d: 'You cannot edit what they wrote. Send it with every application as a link or a PDF.' },
+  { k: 'invite', v: 'shot-invite', tone: 'canvas', t: 'Invite up to 5 people', d: 'Former managers, peers and clients. You choose who. Nobody else is contacted.' },
+  { k: 'answer', v: 'shot-referee', tone: 'navy', t: 'They answer in about 5 minutes', d: 'Each one gets a private link and a short questionnaire to answer in their own words. We remind them on day 3 and day 7.' },
+  { k: 'unlock', v: 'shot-report', tone: 'gold', t: 'Three answers make your report', d: 'You cannot edit what they wrote. Send it with every application as a link or a PDF.' },
 ];
 ---
 <section class="how" id="how-it-works" aria-labelledby="how-h">
@@ -36,12 +36,6 @@ const steps = [
           </li>
         ))}
       </ol>
-      <div class="deck-rail" aria-hidden="true">
-        <div class="deck-rail-in">
-          <i class="deck-rail-on"></i>
-          {steps.map((s) => <span>{s.rail}</span>)}
-        </div>
-      </div>
     </div>
 
     <div class="how-more">
@@ -54,7 +48,7 @@ const steps = [
 <style is:global>
   .how { padding-block: var(--section); background: var(--surface); border-block: 1px solid var(--line); }
   .how-head { display: grid; gap: var(--s-3); max-width: 44rem; }
-  /* The ask, at the moment the four steps have been read. On a laptop it sits on the fourth card. On a phone it follows the deck. */
+  /* The ask, at the moment the three steps have been read. On a laptop it sits on the third card. On a phone it follows the cards. */
   .how-more { margin-top: var(--s-6); display: grid; gap: var(--s-3); justify-items: start; }
   .deck-cta { display: none; }
   @media (max-width: 30rem) { .how-more-btn { width: 100%; } }
@@ -63,7 +57,6 @@ const steps = [
     .how-more-btn { display: none; }
   }
 
-  /* The plain layout: four cards, one after another. This is what shows without motion or on a short screen. */
   .deck { margin-top: var(--s-7); }
   .deck-cards { display: grid; gap: var(--s-5); }
   .deck-card { display: grid; gap: var(--s-5); align-content: start; padding: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem); border-radius: clamp(1.25rem, 1rem + 1vw, 1.75rem); overflow: clip; }
@@ -75,52 +68,8 @@ const steps = [
   .deck-n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: var(--on-navy); font-weight: 850; line-height: 1; }
   .is-navy .deck-n { background: var(--gold); color: var(--ink); }
   .deck-copy h3 { font-size: var(--step-4); font-weight: 650; letter-spacing: -0.028em; line-height: 1.06; max-width: 14ch; }
-  .deck-copy p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 30ch; }
+  .deck-copy p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 30ch; text-wrap: pretty; }
   .is-navy .deck-copy p { color: var(--on-navy-2); }
   .deck-visual { display: grid; color: var(--ink); }
-  .deck-rail { display: none; }
-
   .deck-visual:has(.dk-shot) { align-self: start; }
-
-
-  /* The deck. Each card sticks a little lower than the one before, so the next one slides up and covers it.
-     This part needs no script and no animation support, only a screen tall enough to hold a card. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 62rem) and (min-height: 600px), (prefers-reduced-motion: no-preference) and (max-width: 61.99rem) and (min-height: 620px) {
-    .deck { --top: 5.5rem; --step: 0.75rem; --h: clamp(24rem, 100svh - 12.5rem, 36rem); --g: 26svh; --d: calc(var(--h) + var(--g) - var(--step)); }
-    .deck-cards { gap: var(--g); }
-    /* An empty last row, so the fourth card rests for a moment before the deck moves on. */
-    .deck-cards::after { content: ''; }
-    .deck-card { position: sticky; top: calc(var(--top) + var(--i) * var(--step)); z-index: calc(var(--i) + 1); height: var(--h); transform-origin: 50% 0; }
-    .deck-card:not(:first-child) { box-shadow: 0 -1.25rem 2.5rem -1.5rem rgba(27, 25, 22, 0.4); }
-    .deck-card.is-canvas:not(:first-child) { box-shadow: inset 0 0 0 1px var(--line), 0 -1.25rem 2.5rem -1.5rem rgba(27, 25, 22, 0.4); }
-    .deck-card.is-gold:not(:first-child) { box-shadow: inset 0 0 0 1px var(--gold-line), 0 -1.25rem 2.5rem -1.5rem rgba(27, 25, 22, 0.4); }
-
-    /* Where the browser can tie motion to the scroll position: a covered card steps back a little,
-       and the rail follows along. Transform and opacity only. */
-    @supports (animation-timeline: view()) {
-      .deck { view-timeline-name: --deck; view-timeline-axis: block; view-timeline-inset: var(--top) 0px; }
-      .deck-card:not(:last-child) { animation: deck-under linear both; animation-timeline: --deck; animation-range: contain calc((var(--i) + 1) * var(--d) - var(--h) + var(--step)) contain calc((var(--i) + 1) * var(--d)); }
-      @keyframes deck-under { to { transform: scale(0.94); } }
-
-      .deck-rail { display: block; position: sticky; bottom: 1rem; z-index: 10; width: min(100%, 23rem); margin: var(--s-5) auto 0; pointer-events: none; animation: deck-rail-in linear both; animation-timeline: --deck; animation-range: entry 78% entry 100%; }
-      @keyframes deck-rail-in { from { opacity: 0; transform: translateY(0.75rem); } }
-      .deck-rail-in { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0.25rem; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-2); }
-      .deck-rail-in span { position: relative; padding: 0.4375rem 0; text-align: center; font-size: 0.875rem; font-weight: 750; line-height: 1.3; }
-      .deck-rail-on { position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; width: calc((100% - 0.5rem) / 3); border-radius: var(--r-pill); background: var(--gold); animation: deck-rail-move linear both; animation-timeline: --deck; animation-range: contain calc(var(--d) * 0.45) contain calc(var(--d) * 1.65); }
-      /* Two moves, each as the next card passes the middle of the screen. */
-      @keyframes deck-rail-move { 0% { transform: none; } 16.67%, 83.33% { transform: translateX(100%); } 100% { transform: translateX(200%); } }
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) and (max-width: 61.99rem) and (min-height: 620px) {
-    .deck { --top: 4.75rem; --step: 0.5rem; --h: clamp(26rem, 100svh - 10.5rem, 38rem); --g: 20svh; }
-    /* On a phone the piece of the product is a sheet that runs off the foot of the card, whatever the height of the screen. */
-    .deck-card { gap: var(--s-4); padding-bottom: 0; grid-template-rows: auto minmax(0, 1fr); }
-    .deck-visual { min-height: 0; }
-    .dk-shot { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-    .dk-shot { max-height: none; align-self: stretch; }
-    .deck-copy { gap: var(--s-2); }
-    .deck-copy h3 { font-size: var(--step-3); max-width: none; }
-    .deck-copy p { font-size: var(--step-0); max-width: none; }
-    .deck-n { width: 1.875rem; height: 1.875rem; font-size: 0.9375rem; }
-  }
 </style>
