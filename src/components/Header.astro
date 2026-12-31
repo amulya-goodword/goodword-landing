@@ -5,17 +5,17 @@ interface Props { page: string }
 const { page } = Astro.props;
 const path = Astro.url.pathname;
 const main = [
-  { href: '/for-job-seekers/', label: 'For job seekers' },
-  { href: '/how-it-works/', label: 'How it works' },
-  { href: '', app: 'sample', label: 'Sample report' },
+  { href: '/for-job-seekers/', label: 'For Job Seekers' },
+  { href: '/how-it-works/', label: 'How It Works' },
+  { href: '', app: 'sample', label: 'Sample Report' },
   { href: '/resume-pro-max/', label: 'Resume Pro Max' },
   { href: '/guides/', label: 'Guides' },
   { href: '/about/', label: 'About' },
 ];
 const more = [
-  { href: '/', label: 'For companies' },
-  { href: '/for-referees/', label: 'For referees' },
-  { href: '/for-recruiters/', label: 'For recruiters' },
+  { href: '/', label: 'For Companies' },
+  { href: '/for-referees/', label: 'For Referees' },
+  { href: '/for-recruiters/', label: 'For Recruiters' },
   { href: '/questions/', label: 'Questions' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -28,14 +28,14 @@ const current = (href: string) => (!href ? undefined : href === '/' ? (path === 
       {main.map((l) => (l.app ? <AppLink to="sample" page={page} section="nav">{l.label}</AppLink> : <a href={l.href} aria-current={current(l.href)}>{l.label}</a>))}
     </nav>
     <div class="header-actions">
-      <a href="/" class="signin">For companies</a>
-      <AppLink to="login" page={page} section="header" class="signin">Sign in</AppLink>
+      <a href="/" class="signin">For Companies</a>
+      <AppLink to="login" page={page} section="header" class="signin">Sign In</AppLink>
       <AppLink to="register" page={page} section="header" class="btn btn-primary btn-sm">Get started</AppLink>
       <details class="menu">
         <summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav class="menu-panel" aria-label="All pages">
           {[...main, ...more].map((l: { href: string; label: string; app?: string }) => (l.app ? <AppLink to="sample" page={page} section="menu">{l.label}</AppLink> : <a href={l.href} aria-current={current(l.href)}>{l.label}</a>))}
-          <AppLink to="login" page={page} section="menu">Sign in</AppLink>
+          <AppLink to="login" page={page} section="menu">Sign In</AppLink>
         </nav>
       </details>
     </div>
