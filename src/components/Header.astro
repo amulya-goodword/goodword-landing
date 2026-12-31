@@ -19,13 +19,15 @@ const more = [
   { href: '/questions/', label: 'Questions' },
   { href: '/contact/', label: 'Contact' },
 ];
+// The bar is tight on a laptop, so the job seekers page does not link to itself there. The phone menu and the footer still do.
+const bar = path.startsWith('/for-job-seekers/') ? main.slice(1) : main;
 const current = (href: string) => (!href ? undefined : href === '/' ? (path === '/' ? 'page' : undefined) : path.startsWith(href) ? 'page' : undefined);
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a class="wordmark-link" href="/" aria-label="GoodWord home"><Wordmark decorative /></a>
     <nav class="site-nav" aria-label="Main">
-      {main.map((l) => (l.app ? <AppLink to="sample" page={page} section="nav">{l.label}</AppLink> : <a href={l.href} aria-current={current(l.href)}>{l.label}</a>))}
+      {bar.map((l) => (l.app ? <AppLink to="sample" page={page} section="nav">{l.label}</AppLink> : <a href={l.href} aria-current={current(l.href)}>{l.label}</a>))}
     </nav>
     <div class="header-actions">
       <a href="/" class="signin">For Companies</a>
