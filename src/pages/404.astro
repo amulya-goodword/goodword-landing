@@ -1,17 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
 import AppLink from '../components/AppLink.astro';
+import { asked, FOUR, HEAD } from '../components/lost';
+// The zero is a face that looks for the page. Each press asks someone else for a reference for it.
+const first = asked[0];
 ---
 <Base title="Page not found · GoodWord" description="This page does not exist, or is not here yet." page="not_found" noindex>
-  <section class="section">
-    <div class="wrap-narrow stack" style="--stack: var(--s-4)">
-      <p class="eyebrow">404</p>
-      <h1>Nobody can vouch for this page.</h1>
-      <p class="lede">It does not exist or it is not here yet.</p>
-      <div class="cluster" style="margin-top: var(--s-5)">
-        <a class="btn btn-dark" href="/">Back to the home page</a>
-        <AppLink to="sample" page="not_found" section="body" class="btn btn-ghost">See a sample report</AppLink>
-      </div>
+  <section class="lost">
+    <h1>Nobody can vouch for this page</h1>
+    <p class="lost-text">It does not exist or it is not here yet.</p>
+    <svg class="lost-art" viewBox="0 -8 600 266" role="img" aria-label="404">
+      <g class="lost-pop" id="lost-back"><g transform={HEAD} set:html={first.back} /></g>
+      <g fill="#1b1916"><path d={FOUR} transform="translate(0 52)" /><path d={FOUR} transform="translate(435 52)" /></g>
+      <g class="lost-pop" id="lost-face"><g transform={HEAD} set:html={first.face} /></g>
+    </svg>
+    <figure class="lost-says" aria-live="polite">
+      <blockquote>“{first.says}”</blockquote>
+      <figcaption>{first.who}</figcaption>
+    </figure>
+    <div class="lost-do">
+      <a class="btn btn-primary" href="/">Take me home</a>
+      <button type="button" class="btn btn-ghost" id="lost-next" hidden>Ask someone else</button>
     </div>
+    <p class="lost-more">Or read <AppLink to="sample" page="not_found" section="body" class="link">a sample report</AppLink>. People did vouch for that one.</p>
   </section>
+
+  <script is:inline define:vars={{ asked }}>
+    (function () {
+      var art = document.querySelector('.lost-art'), now = 0, waiting = 0;
+      var next = document.getElementById('lost-next'), says = document.querySelector('.lost-says');
+      next.hidden = false;
+      next.addEventListener('click', function () {
+        var a = asked[now = (now + 1) % asked.length];
+        ['back', 'face'].forEach(function (part) {
+          var g = document.getElementById('lost-' + part);
+          g.firstElementChild.innerHTML = a[part];
+          // Start the little jump again
+          g.classList.remove('lost-pop');
+          g.getBoundingClientRect();
+          g.classList.add('lost-pop');
+        });
+        says.querySelector('blockquote').textContent = '\u201C' + a.says + '\u201D';
+        says.querySelector('figcaption').textContent = a.who;
+      });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // The eyes look around by themselves until there is a cursor to follow.
+      addEventListener('pointermove', function (e) {
+        if (waiting || e.pointerType === 'touch') return;
+        waiting = requestAnimationFrame(function () {
+          waiting = 0;
+          art.classList.add('lost-follows');
+          art.querySelectorAll('.lost-pupil').forEach(function (p) {
+            var r = p.previousElementSibling.getBoundingClientRect();
+            var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1;
+            var far = p.getAttribute('r') * 0.85 * Math.min(1, d / 90);
+            p.style.transform = 'translate(' + x / d * far + 'px,' + y / d * far + 'px)';
+          });
+        });
+      }, { passive: true });
+    })();
+  </script>
 </Base>
+
+<style is:global>
+  .lost { display: flex; flex-direction: column; align-items: center; padding: var(--s-6) var(--gutter) var(--s-8); text-align: center; background: var(--canvas); }
+  .lost h1 { font-size: var(--step-4); text-wrap: balance; }
+  .lost-text { margin-top: var(--s-2); color: var(--ink-2); }
+  .lost-art { display: block; width: min(100%, 520px, 76vh); min-width: min(100%, 250px); margin-top: var(--s-5); }
+  .lost-says { position: relative; width: 100%; max-width: 27.5rem; margin: var(--s-4) 0 0; padding: 0.875rem 1.375rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .lost-says::before { content: ''; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border: 1px solid var(--line); border-width: 1px 0 0 1px; background: var(--surface); transform: rotate(45deg); }
+  .lost-says blockquote { margin: 0; font-size: var(--step-1); font-weight: 600; line-height: 1.35; letter-spacing: -0.012em; text-wrap: balance; }
+  .lost-says figcaption { margin-top: var(--s-1); font-size: var(--step--1); color: var(--ink-3); }
+  .lost-do { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-5); }
+  .lost-more { margin-top: var(--s-5); color: var(--ink-2); }
+  .lost-pop { transform-origin: 300px 152px; animation: lost-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .lost-pupil { animation: lost-look 6s ease-in-out infinite; }
+  .lost-follows .lost-pupil { animation: none; }
+  .lost-eye { transform-box: fill-box; transform-origin: center; animation: lost-blink 4.6s linear infinite; }
+  @keyframes lost-pop { 0% { opacity: 0; transform: translateY(26px) scale(0.8); } 100% { opacity: 1; transform: none; } }
+  @keyframes lost-look { 0%, 12%, 88%, 100% { transform: none; } 20%, 38% { transform: translate(-7px, 1px); } 46%, 64% { transform: translate(7px, 1px); } 72%, 82% { transform: translate(0, 7px); } }
+  @keyframes lost-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+  @media (prefers-reduced-motion: reduce) { .lost-pop, .lost-pupil, .lost-eye { animation: none; } }
+</style>
